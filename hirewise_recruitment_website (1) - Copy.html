@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HireWise — Smart Recruitment</title>
+<style>
+:root{--navy:#172554;--blue:#3157d5;--purple:#7655d9;--ink:#18233d;--muted:#66718a;--bg:#f5f7fc;--line:#e6eaf2;--green:#16845b;--red:#c43d52}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial;background:var(--bg);color:var(--ink)}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:10px;padding:11px 16px;font-weight:650}.primary{background:var(--blue);color:white}.secondary{background:#eef1ff;color:var(--blue)}.ghost{background:white;border:1px solid var(--line);color:var(--ink)}.danger{background:#fff0f1;color:var(--red)}.small{padding:7px 10px;font-size:12px}.hidden{display:none!important}
+header{height:70px;background:white;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 5vw;position:sticky;top:0;z-index:5}
+.brand{font-size:21px;font-weight:850;letter-spacing:-.7px;color:var(--navy)}.brand span{color:var(--purple)}.topright{display:flex;align-items:center;gap:12px}
+main{max-width:1180px;margin:34px auto;padding:0 22px}.hero{background:linear-gradient(120deg,#172554,#344fc0 62%,#7655d9);color:white;border-radius:24px;padding:54px 48px;display:grid;grid-template-columns:1.3fr .7fr;gap:30px;align-items:center;overflow:hidden}
+.hero h1{font-size:clamp(32px,4vw,52px);line-height:1.08;letter-spacing:-1.8px;margin:10px 0 16px}.hero p{color:#e0e6ff;max-width:580px;line-height:1.7}.hero .eyebrow{color:#c8d2ff;text-transform:uppercase;letter-spacing:2px;font-size:12px;font-weight:800}
+.hero-art{border:1px solid #ffffff40;background:#ffffff16;border-radius:22px;padding:26px;transform:rotate(2deg)}.hero-art .tile{background:white;color:var(--ink);border-radius:14px;padding:16px;margin:10px 0;box-shadow:0 12px 28px #0c174533}.tile strong{display:block}.tile small{color:var(--muted)}
+.actions{display:flex;gap:12px;margin-top:24px;flex-wrap:wrap}.hero .ghost{background:#ffffff18;color:white;border-color:#ffffff55}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:20px 0}.stat,.card{background:white;border:1px solid var(--line);border-radius:16px;padding:20px}.stat b{font-size:24px;display:block}.stat span,.muted{color:var(--muted);font-size:13px}
+.layout{display:grid;grid-template-columns:235px 1fr;gap:22px}.sidebar{background:white;border:1px solid var(--line);border-radius:16px;padding:15px;height:max-content;position:sticky;top:90px}.side-title{font-size:11px;text-transform:uppercase;letter-spacing:1.3px;color:#929bb0;padding:9px 10px}.navbtn{width:100%;text-align:left;background:transparent;color:#59647d;margin:2px 0;padding:11px;border-radius:9px}.navbtn.active,.navbtn:hover{background:#eef1ff;color:var(--blue)}
+.content{min-width:0}.pagehead{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;margin-bottom:20px}.pagehead h1{margin:0 0 6px;font-size:27px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card h3{margin:0 0 8px}.card p{color:var(--muted);line-height:1.55;font-size:14px}.tag{display:inline-block;border-radius:30px;background:#eef1ff;color:#4458b5;padding:5px 9px;font-size:11px;font-weight:700;margin:3px 4px 3px 0}.tag.green{background:#e8f7f0;color:var(--green)}.tag.red{background:#fff0f1;color:var(--red)}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}label{font-size:12px;font-weight:700;color:#4c5871}input,select,textarea{border:1px solid #dfe4ee;border-radius:9px;padding:11px 12px;background:white;outline:none;color:var(--ink);width:100%}input:focus,select:focus,textarea:focus{border-color:#7188ed;box-shadow:0 0 0 3px #3157d51a}textarea{min-height:88px;resize:vertical}.form-actions{grid-column:1/-1;display:flex;gap:10px;justify-content:flex-end;margin-top:5px}
+.pill{font-size:12px;color:#52617c;background:#f0f2f7;border-radius:20px;padding:6px 10px}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.company-mark{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#dce5ff,#eee4ff);display:grid;place-items:center;color:#4655bd;font-weight:850;font-size:17px;flex-shrink:0}.company-top{display:flex;gap:12px;align-items:center}.company-top h3{margin:0}.empty{text-align:center;padding:40px;color:var(--muted)}.notice{background:#fff8e8;border:1px solid #f5e4b8;padding:13px 15px;border-radius:12px;color:#755b19;font-size:13px;line-height:1.5;margin-bottom:15px}
+.modal{position:fixed;inset:0;background:#101a35a6;display:grid;place-items:center;padding:18px;z-index:10}.modalbox{background:white;border-radius:18px;padding:24px;width:min(620px,100%);max-height:90vh;overflow:auto}.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.modalhead h2{margin:0}.x{background:#f1f3f8;padding:7px 11px}
+.progress{height:8px;border-radius:20px;background:#edf0f6;overflow:hidden}.progress span{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--purple))}
+.course-thumb{width:100%;height:180px;object-fit:cover;border-radius:12px;background:#eef1ff;margin-bottom:14px}.course-description{white-space:pre-wrap}
+.question{font-size:20px;font-weight:750;line-height:1.4;margin:20px 0}.score{font-size:42px;font-weight:850;color:var(--blue)}.footer{text-align:center;color:#8992a6;font-size:12px;padding:35px}
+@media(max-width:800px){.hero{grid-template-columns:1fr;padding:34px 25px}.hero-art{display:none}.layout{grid-template-columns:1fr}.sidebar{position:static;display:flex;overflow:auto;gap:4px}.side-title{display:none}.navbtn{white-space:nowrap;width:auto}.grid,.three{grid-template-columns:1fr}.stats{grid-template-columns:1fr}main{margin:20px auto}form{grid-template-columns:1fr}.field.full,.form-actions{grid-column:auto}}
+</style>
+</head>
+<body>
+<header><div class="brand">Hire<span>Wise</span></div><div class="topright"><span id="userLabel" class="muted"></span><button id="headerAction" class="ghost small" onclick="logout()">Log in</button></div></header>
+<main id="app"></main><div class="footer">HireWise · Smart recruitment, clearer opportunities</div>
+<div id="modal" class="modal hidden" onclick="if(event.target===this)closeModal()"><div class="modalbox"><div class="modalhead"><h2 id="modalTitle">Details</h2><button class="x" onclick="closeModal()">✕</button></div><div id="modalBody"></div></div></div>
+<script>
+const $=s=>document.querySelector(s);
+const read=(k,d=[])=>JSON.parse(localStorage.getItem(k)||JSON.stringify(d));
+const save=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+let current=read('hw_current',null), active='overview', interviewIndex=0, interviewAnswers=[], courseTab='catalog', activeCourseTest=null, youtubePlayer=null, youtubeTimer=null, youtubeApiLoading=false, youtubeApiCallbacks=[];
+let users=read('hw_users'), companies=read('hw_companies'), jobs=read('hw_jobs'), applications=read('hw_apps'), interviews=read('hw_interviews'), notifications=read('hw_notifications'), courses=read('hw_courses'), enrollments=read('hw_enrollments'), courseLessons=read('hw_course_lessons'), videoProgress=read('hw_video_progress'), courseQuestions=read('hw_course_questions'), testAttempts=read('hw_course_test_attempts'), courseCertificates=read('hw_course_certificates');
+function persist(){[['hw_users',users],['hw_companies',companies],['hw_jobs',jobs],['hw_apps',applications],['hw_interviews',interviews],['hw_notifications',notifications],['hw_courses',courses],['hw_enrollments',enrollments],['hw_course_lessons',courseLessons],['hw_video_progress',videoProgress],['hw_course_questions',courseQuestions],['hw_course_test_attempts',testAttempts],['hw_course_certificates',courseCertificates],['hw_current',current]].forEach(([k,v])=>save(k,v))}
+function id(){return Math.random().toString(36).slice(2,10)}
+function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function notify(userId,message){notifications.unshift({id:id(),userId,message,date:new Date().toLocaleString(),read:false});persist()}
+function setUser(u){current=u;persist();active='overview';courseTab='catalog';render()}
+function logout(){current=null;persist();render()}
+function render(){ $('#userLabel').textContent=current?`${current.name} · ${current.role==='company'?'Company':current.role==='courseprovider'?'Course Provider':'Job Seeker'}`:'';$('#headerAction').textContent=current?'Log out':'Log in';$('#headerAction').onclick=current?logout:()=>auth('login');if(!current){landing();return}dashboard()}
+function landing(){ $('#app').innerHTML=`
+<section class="hero"><div><div class="eyebrow">A smarter way to get hired</div><h1>Talent meets opportunity.<br>Interviews meet intelligence.</h1><p>HireWise brings job seekers and companies together. Discover opportunities, submit your portfolio, schedule interviews and practice profession-based AI assessments in one place.</p><div class="actions"><button class="primary" onclick="auth('register')">Get started →</button><button class="ghost" onclick="auth('login')">I already have an account</button></div></div><div class="hero-art"><div class="tile"><strong>✦ Discover your next role</strong><small>Explore opportunities from registered companies</small></div><div class="tile"><strong>▣ Portfolio-first applications</strong><small>Showcase your work to recruiters</small></div><div class="tile"><strong>◎ AI interview practice</strong><small>Get a score and feedback after answering</small></div></div></section>
+<div class="stats"><div class="stat"><b>01</b><span>Create your profile</span></div><div class="stat"><b>02</b><span>Connect with companies</span></div><div class="stat"><b>03</b><span>Prepare and get evaluated</span></div></div>
+<div class="pagehead"><div><h1>One platform, two perspectives</h1><div class="muted">A simple recruitment journey for candidates and recruiters.</div></div></div><div class="grid"><div class="card"><h3>For job seekers</h3><p>Create a profile, browse companies and vacancies, upload your resume and portfolio, and track interview progress.</p><button class="secondary" onclick="auth('register','jobseeker')">Join as a job seeker</button></div><div class="card"><h3>For companies</h3><p>Build your company profile, publish vacancies, review applications and arrange candidate interviews.</p><button class="secondary" onclick="auth('register','company')">Register your company</button></div></div>`}
+function auth(mode,role=''){openModal(mode==='register'?'Create your HireWise account':'Welcome back',`
+<form onsubmit="submitAuth(event,'${mode}')">
+<div class="field full"><label>Email address</label><input name="email" type="email" required placeholder="you@example.com"></div>
+${mode==='register'?`<div class="field full"><label>Full name</label><input name="name" required placeholder="Your name"></div><div class="field"><label>Password</label><input name="password" type="password" minlength="6" required></div><div class="field"><label>Register as</label><select name="role" required><option value="">Choose role</option><option value="jobseeker" ${role==='jobseeker'?'selected':''}>Job Seeker</option><option value="company" ${role==='company'?'selected':''}>Company</option><option value="courseprovider" ${role==='courseprovider'?'selected':''}>Course Provider</option></select></div>`:`<div class="field full"><label>Password</label><input name="password" type="password" required></div>`}
+<div class="form-actions"><button type="submit" class="primary">${mode==='register'?'Create account':'Log in'}</button></div></form>
+<p class="muted">${mode==='register'?'Already registered?':'New to HireWise?'} <a href="#" onclick="event.preventDefault();auth('${mode==='register'?'login':'register'}')">${mode==='register'?'Log in':'Create an account'}</a></p>`)}
+function submitAuth(e,mode){e.preventDefault();let f=Object.fromEntries(new FormData(e.target));let found=users.find(u=>u.email.toLowerCase()===f.email.toLowerCase());if(mode==='register'){if(found)return alert('An account with this email already exists.');let u={id:id(),...f};users.push(u);persist();closeModal();setUser(u);if(u.role==='jobseeker'||u.role==='company')profileForm()}else{if(!found||found.password!==f.password)return alert('Email or password is incorrect.');closeModal();setUser(found)}}
+function dashboard(){let isC=current.role==='company',isProvider=current.role==='courseprovider';let nav=isProvider?[['overview','Overview'],['courses','My courses'],['learners','Learners & certificates']]:isC?[['overview','Overview'],['profile','Company profile'],['jobs','Manage vacancies'],['applications','Applications'],['interviews','Interviews & results'],['verify','Verify certificate'],['notifications','Notifications']]:[['overview','Overview'],['profile','My profile'],['companies','Browse companies'],['jobs','Job vacancies'],['courses','My Learning'],['certificates','My Certificates'],['applications','My applications'],['interviews','Interview schedule'],['results','Interview results'],['notifications','Notifications']];$('#app').innerHTML=`<div class="layout"><aside class="sidebar"><div class="side-title">Workspace</div>${nav.map(([k,t])=>`<button class="navbtn ${active===k?'active':''}" onclick="active='${k}';${k==='courses'&&!isProvider?"courseTab='learning';":''}dashboard()">${t}</button>`).join('')}</aside><section class="content" id="view"></section></div>`;let pages={overview:isProvider?providerOverview:isC?overview:jobseekerOverview,profile:()=>isC?companyProfile():profileView(),courses:isProvider?courseProviderCourses:jobseekerCourses,learners:providerLearnersView,certificates:jobCertificatesView,verify:verifyCertificateView,companies:companiesView,jobs:jobsView,applications:applicationsView,interviews:interviewsView,results:resultsView,notifications:notificationsView};pages[active]?.()}
+function providerOverview(){let myCourses=courses.filter(c=>c.providerId===current.id);$('#view').innerHTML=head(`Welcome, ${esc(current.name.split(' ')[0])}`, 'Manage your training courses from your Course Provider workspace.', `<button class="primary" onclick="courseForm()">+ Add course</button>`)+`<div class="stats"><div class="stat"><b>${myCourses.length}</b><span>My courses</span></div><div class="stat"><b>${new Set(myCourses.map(c=>c.category)).size}</b><span>Categories</span></div><div class="stat"><b>${new Set(myCourses.map(c=>c.jobRole)).size}</b><span>Job roles covered</span></div></div><div class="card"><h3>Your courses</h3><p>Create and maintain course listings with a thumbnail and video link. Your courses are saved in this browser.</p><button class="secondary" onclick="active='courses';dashboard()">Manage my courses</button></div>`}
+function courseProviderCourses(){let list=courses.filter(c=>c.providerId===current.id);$('#view').innerHTML=head('My courses','Manage course details, required video lessons, tests, and learners.',`<button class="primary" onclick="courseForm()">+ Add course</button>`)+`<div class="grid">${list.map(c=>{let lessonCount=getCourseLessons(c.id).length,questionCount=courseQuestions.filter(q=>q.courseId===c.id).length;return `<article class="card"><img class="course-thumb" src="${esc(c.thumbnail)}" alt="${esc(c.title)}"><span class="tag">${esc(c.category)}</span><span class="tag green">${esc(c.jobRole)}</span><h3>${esc(c.title)}</h3><p class="course-description">${esc(c.description)}</p><p><span class="tag">${lessonCount} lessons</span><span class="tag">${questionCount} test questions</span></p><button class="secondary small" onclick="courseForm('${c.id}')">Edit details</button> <button class="secondary small" onclick="courseTestBuilder('${c.id}')">Manage lessons & test</button> <button class="danger small" onclick="deleteCourse('${c.id}')">Delete</button></article>`}).join('')||'<div class="card empty">You have not added any courses yet.</div>'}</div>`}
+function courseForm(courseId=''){let c=courses.find(x=>x.id===courseId&&x.providerId===current.id);if(courseId&&!c)return alert('Course not found in your listings.');openModal(courseId?'Edit course':'Add a course',`<form onsubmit="saveCourse(event,'${courseId}')"><div class="field full"><label>Course title</label><input name="title" required maxlength="120" value="${esc(c?.title||'')}"></div><div class="field full"><label>Description</label><textarea name="description" required maxlength="2000">${esc(c?.description||'')}</textarea></div><div class="field"><label>Category</label><input name="category" required maxlength="80" placeholder="e.g. Data Science" value="${esc(c?.category||'')}"></div><div class="field"><label>Job role</label><input name="jobRole" required maxlength="100" placeholder="e.g. Data Analyst" value="${esc(c?.jobRole||'')}"></div><div class="field full"><label>Skills covered (optional, comma-separated)</label><input name="skillsCovered" maxlength="300" placeholder="e.g. Python, SQL, data visualization" value="${esc(c?.skillsCovered||'')}"></div><div class="field full"><label>Thumbnail image URL</label><input name="thumbnail" type="url" required placeholder="https://example.com/course-image.jpg" value="${esc(c?.thumbnail||'')}"></div><div class="field full"><label>Video link</label><input name="videoLink" type="url" required placeholder="https://..." value="${esc(c?.videoLink||'')}"></div><div class="form-actions"><button type="button" class="ghost" onclick="closeModal()">Cancel</button><button class="primary">${courseId?'Save changes':'Add course'}</button></div></form><p class="muted">Use publicly accessible HTTP or HTTPS links for the thumbnail and course video.</p>`)}
+function saveCourse(e,courseId){e.preventDefault();let d=Object.fromEntries(new FormData(e.target));if(!isWebUrl(d.thumbnail)||!isWebUrl(d.videoLink))return alert('Thumbnail and video links must use http:// or https://.');if(courseId){let existing=courses.find(c=>c.id===courseId&&c.providerId===current.id);if(!existing)return alert('Course not found in your listings.');let oldVideo=existing.videoLink;courses=courses.map(c=>c.id===courseId&&c.providerId===current.id?{...c,...d}:c);let defaultLesson=courseLessons.find(l=>l.courseId===courseId&&l.defaultLesson);if(defaultLesson){defaultLesson.title=d.title+' video';defaultLesson.videoLink=d.videoLink;if(oldVideo!==d.videoLink)defaultLesson.id=id()}}else{let course={id:id(),providerId:current.id,...d};courses.unshift(course);courseLessons.push({id:id(),courseId:course.id,title:course.title+' video',videoLink:course.videoLink,requiredPortion:90,defaultLesson:true})}persist();closeModal();active='courses';dashboard()}
+function isWebUrl(value){try{return ['http:','https:'].includes(new URL(value).protocol)}catch{return false}}
+function deleteCourse(courseId){let course=courses.find(c=>c.id===courseId&&c.providerId===current.id);if(!course)return alert('Course not found in your listings.');if(confirm(`Delete "${course.title}"?`)){courses=courses.filter(c=>!(c.id===courseId&&c.providerId===current.id));persist();dashboard()}}
+function getCourseLessons(courseId){let list=courseLessons.filter(lesson=>lesson.courseId===courseId);if(!list.length){let course=courses.find(item=>item.id===courseId);if(course){let lesson={id:id(),courseId,title:course.title+' video',videoLink:course.videoLink,requiredPortion:90,defaultLesson:true};courseLessons.push(lesson);persist();return[lesson]}}return list}
+function courseTestBuilder(courseId){let course=courses.find(c=>c.id===courseId&&c.providerId===current.id);if(!course)return alert('Course not found in your listings.');renderCourseTestBuilder(courseId)}
+function renderCourseTestBuilder(courseId){let course=courses.find(c=>c.id===courseId&&c.providerId===current.id);if(!course)return alert('Course not found in your listings.');let lessons=getCourseLessons(courseId),questions=courseQuestions.filter(q=>q.courseId===courseId);let body=`<p class="muted">Learners must watch at least 90% of every required lesson before taking this test.</p><div class="field"><label>Passing percentage</label><div class="row"><input id="coursePassingScore" type="number" min="1" max="100" value="${Number(course.passingScore)||70}"><button type="button" class="secondary small" onclick="saveCoursePassingScore('${courseId}')">Save pass mark</button></div></div><h3>Required video lessons</h3>${lessons.map(l=>`<div class="card" style="margin:8px 0"><div class="row"><div><b>${esc(l.title)}</b><div class="muted">Required watch: ${Number(l.requiredPortion)||90}%</div></div>${l.defaultLesson?'<span class="tag">Course video</span>':`<button type="button" class="danger small" onclick="deleteCourseLesson('${courseId}','${l.id}')">Delete</button>`}</div><a href="${esc(l.videoLink)}" target="_blank" rel="noopener noreferrer">Open video ↗</a></div>`).join('')}<form onsubmit="addCourseLesson(event,'${courseId}')"><h4>Add required video lesson</h4><div class="field"><label>Lesson title</label><input name="title" required maxlength="120"></div><div class="field"><label>Video URL (YouTube or direct video)</label><input name="videoLink" type="url" required></div><div class="form-actions"><button class="secondary">Add lesson</button></div></form><hr><h3>Test questions (${questions.length})</h3>${questions.map((q,i)=>`<div class="card" style="margin:8px 0"><div class="row"><b>${i+1}. ${esc(q.question)}</b><button type="button" class="danger small" onclick="deleteCourseQuestion('${courseId}','${q.id}')">Delete</button></div><p class="muted">Correct answer: ${esc(q.options[q.correctIndex]||'')}</p></div>`).join('')||'<p class="muted">Add multiple-choice questions to unlock the course test.</p>'}<form onsubmit="addCourseQuestion(event,'${courseId}')"><h4>Add multiple-choice question</h4><div class="field full"><label>Question</label><textarea name="question" required maxlength="500"></textarea></div>${[0,1,2,3].map(i=>`<div class="field"><label>Option ${i+1}</label><input name="option${i}" required maxlength="200"></div>`).join('')}<div class="field full"><label>Correct answer</label><select name="correctIndex">${[0,1,2,3].map(i=>`<option value="${i}">Option ${i+1}</option>`).join('')}</select></div><div class="form-actions"><button class="primary">Add question</button></div></form><div class="actions"><button type="button" class="ghost" onclick="closeModal();active='courses';dashboard()">Done</button></div>`;openModal('Manage lessons & test · '+course.title,body)}
+function saveCoursePassingScore(courseId){let course=courses.find(c=>c.id===courseId&&c.providerId===current.id),field=$('#coursePassingScore'),score=Number(field?.value);if(!course)return alert('Course not found in your listings.');if(!Number.isInteger(score)||score<1||score>100)return alert('Passing score must be between 1 and 100.');course.passingScore=score;persist();renderCourseTestBuilder(courseId)}
+function addCourseQuestion(e,courseId){e.preventDefault();if(!courses.some(c=>c.id===courseId&&c.providerId===current.id))return alert('Course not found in your listings.');let data=Object.fromEntries(new FormData(e.target));courseQuestions.push({id:id(),courseId,question:data.question,options:[0,1,2,3].map(i=>data['option'+i]),correctIndex:Number(data.correctIndex)});persist();renderCourseTestBuilder(courseId)}
+function deleteCourseQuestion(courseId,questionId){if(!courses.some(c=>c.id===courseId&&c.providerId===current.id))return alert('Course not found in your listings.');courseQuestions=courseQuestions.filter(q=>!(q.id===questionId&&q.courseId===courseId));persist();renderCourseTestBuilder(courseId)}
+function addCourseLesson(e,courseId){e.preventDefault();if(!courses.some(c=>c.id===courseId&&c.providerId===current.id))return alert('Course not found in your listings.');let data=Object.fromEntries(new FormData(e.target));if(!isWebUrl(data.videoLink))return alert('Lesson video must use an http:// or https:// link.');courseLessons.push({id:id(),courseId,title:data.title,videoLink:data.videoLink,requiredPortion:90});persist();renderCourseTestBuilder(courseId)}
+function deleteCourseLesson(courseId,lessonId){if(!courses.some(c=>c.id===courseId&&c.providerId===current.id))return alert('Course not found in your listings.');let lessons=getCourseLessons(courseId);if(lessons.length<=1)return alert('A course must keep at least one required lesson.');courseLessons=courseLessons.filter(l=>!(l.id===lessonId&&l.courseId===courseId));persist();renderCourseTestBuilder(courseId)}
+function findEnrollment(enrollmentId){return enrollments.find(e=>e.id===enrollmentId&&e.userId===current.id&&current.role==='jobseeker')}
+function getVideoRecord(enrollmentId,lessonId){let record=videoProgress.find(p=>p.enrollmentId===enrollmentId&&p.lessonId===lessonId&&p.userId===current.id);if(!record){record={id:id(),enrollmentId,lessonId,userId:current.id,watchedRanges:[],lastPosition:0,duration:0,completed:false};videoProgress.push(record)}if(!Array.isArray(record.watchedRanges))record.watchedRanges=[];return record}
+function mergeWatchedRange(record,start,end){if(end<=start)return;let ranges=[...record.watchedRanges,[Math.max(0,start),Math.max(0,end)]].sort((a,b)=>a[0]-b[0]),merged=[];for(let range of ranges){let last=merged[merged.length-1];if(last&&range[0]<=last[1]+0.25)last[1]=Math.max(last[1],range[1]);else merged.push([...range])}record.watchedRanges=merged}
+function watchedCoverage(record){return record.watchedRanges.reduce((total,range)=>total+Math.max(0,range[1]-range[0]),0)}
+function watchedFrontier(record){let frontier=0;for(let range of record.watchedRanges){if(range[0]>frontier+0.5)break;frontier=Math.max(frontier,range[1])}return frontier}
+function lessonCompleted(enrollmentId,lesson){let record=videoProgress.find(p=>p.enrollmentId===enrollmentId&&p.lessonId===lesson.id&&p.userId===current.id);if(record?.completed)return true;if(!record||!record.duration||!record.watchedRanges)return false;let required=(Number(lesson.requiredPortion)||90)/100;let watched=watchedCoverage(record),needed=record.duration*required;if(watched+0.5<needed)return false;record.completed=true;persist();return true}
+function courseCompletion(enrollmentId){let enrollment=findEnrollment(enrollmentId);if(!enrollment)return{done:0,total:0,percent:0,complete:false};let lessons=getCourseLessons(enrollment.courseId),done=0,watchedTotal=0;lessons.forEach(lesson=>{if(lessonCompleted(enrollmentId,lesson)){done++;watchedTotal+=100;return}let record=videoProgress.find(p=>p.enrollmentId===enrollmentId&&p.lessonId===lesson.id&&p.userId===current.id);if(record?.duration)watchedTotal+=Math.min(100,watchedCoverage(record)/record.duration*100)});return{done,total:lessons.length,percent:lessons.length?Math.round(watchedTotal/lessons.length):0,complete:lessons.length>0&&done===lessons.length}}
+function youtubeVideoId(value){try{let url=new URL(value),host=url.hostname.toLowerCase();if(host==='youtu.be'||host.endsWith('.youtu.be'))return url.pathname.split('/').filter(Boolean)[0]||'';if(host.includes('youtube.com'))return url.searchParams.get('v')||url.pathname.match(/\/(?:embed|shorts)\/([^/?]+)/)?.[1]||''}catch{}return''}
+function ensureYoutubeApi(callback){if(window.YT&&window.YT.Player){callback();return}youtubeApiCallbacks.push(callback);if(youtubeApiLoading)return;youtubeApiLoading=true;let previous=window.onYouTubeIframeAPIReady;window.onYouTubeIframeAPIReady=function(){youtubeApiReady=true;if(typeof previous==='function')previous();youtubeApiCallbacks.splice(0).forEach(fn=>fn())};let script=document.createElement('script');script.src='https://www.youtube.com/iframe_api';script.onerror=()=>{youtubeApiLoading=false;alert('Could not load the YouTube player. Check your internet connection and try again.')};document.head.appendChild(script)}
+function openCourseLesson(enrollmentId,lessonId){let enrollment=findEnrollment(enrollmentId);if(!enrollment)return alert('Enrollment not found.');let lesson=getCourseLessons(enrollment.courseId).find(l=>l.id===lessonId);if(!lesson||!isWebUrl(lesson.videoLink))return alert('This lesson does not have a valid video link.');let record=getVideoRecord(enrollmentId,lessonId),ytId=youtubeVideoId(lesson.videoLink);persist();let body=ytId?`<div id="courseVideoPlayer" style="aspect-ratio:16/9;width:100%"></div>`:`<video id="courseVideoPlayer" controls playsinline preload="metadata" style="width:100%;max-height:62vh;background:#111;border-radius:12px" src="${esc(lesson.videoLink)}"></video>`;body+=`<div class="progress" style="margin-top:14px"><span id="lessonProgressBar" style="width:${lessonCompleted(enrollmentId,lesson)?100:0}%"></span></div><p class="muted" id="lessonProgressText">Loading video progress…</p><p class="muted">Watch at least ${Number(lesson.requiredPortion)||90}% of the video timeline. Seeking ahead does not count as watched.</p><button class="ghost small" onclick="closeCourseVideo()">Close lesson</button>`;openModal(esc(lesson.title),body);if(ytId)ensureYoutubeApi(()=>initializeYoutubeLesson(enrollmentId,lesson,record,ytId));else initializeNativeLesson(enrollmentId,lesson,record)}
+function refreshLessonProgress(enrollmentId,lesson,record){let duration=Number(record.duration)||0,watched=watchedCoverage(record),required=(Number(lesson.requiredPortion)||90)/100,complete=record.completed||duration>0&&watched+0.5>=duration*required;if(complete)record.completed=true;let percent=duration?Math.min(100,Math.round(watched/duration*100)):0,bar=$('#lessonProgressBar'),text=$('#lessonProgressText');if(bar)bar.style.width=(complete?100:percent)+'%';if(text)text.textContent=complete?'Lesson completed!':duration?`${percent}% watched (${Math.floor(watched)} of ${Math.floor(duration)} seconds) · ${Math.round(required*100)}% required`:'Waiting for video duration…';persist();if(complete)closeModalAfterLesson(enrollmentId)}
+function recordVideoTime(enrollmentId,lesson,record,currentTime,duration){if(!Number.isFinite(currentTime)||!Number.isFinite(duration)||duration<=0)return;record.duration=duration;if(record.completed)return;let frontier=watchedFrontier(record),delta=currentTime-(Number(record.lastObservedPosition)||0);if(currentTime>frontier+1.5){if(typeof window.courseVideoSeek==='function')window.courseVideoSeek(frontier);record.lastObservedPosition=frontier;record.lastPosition=frontier;refreshLessonProgress(enrollmentId,lesson,record);return}if(delta>0&&delta<=3.5)mergeWatchedRange(record,currentTime-delta,currentTime);record.lastObservedPosition=currentTime;record.lastPosition=currentTime;refreshLessonProgress(enrollmentId,lesson,record)}
+function initializeNativeLesson(enrollmentId,lesson,record){let video=$('#courseVideoPlayer');if(!video)return;video.addEventListener('loadedmetadata',()=>{record.duration=video.duration;let start=record.completed?0:watchedFrontier(record);video.currentTime=start;record.lastObservedPosition=start;record.lastPosition=start;refreshLessonProgress(enrollmentId,lesson,record)});video.addEventListener('timeupdate',()=>recordVideoTime(enrollmentId,lesson,record,video.currentTime,video.duration));video.addEventListener('seeking',()=>{if(video.currentTime>watchedFrontier(record)+1.5)video.currentTime=watchedFrontier(record)});video.addEventListener('error',()=>{let text=$('#lessonProgressText');if(text)text.textContent='This link is not a playable video file. Add a direct MP4/WebM video link or a YouTube video URL.'});if(video.readyState>=1)video.dispatchEvent(new Event('loadedmetadata'))}
+function initializeYoutubeLesson(enrollmentId,lesson,record,ytId){let holder=$('#courseVideoPlayer');if(!holder||$('#modal').classList.contains('hidden'))return;youtubePlayer=new YT.Player(holder,{videoId:ytId,width:'100%',height:'100%',playerVars:{playsinline:1,rel:0},events:{onReady:event=>{let duration=event.target.getDuration();record.duration=duration;if(!record.completed){let frontier=watchedFrontier(record);event.target.seekTo(frontier,true);record.lastObservedPosition=frontier}window.courseVideoSeek=position=>event.target.seekTo(position,true);refreshLessonProgress(enrollmentId,lesson,record);youtubeTimer=setInterval(()=>{if(!youtubePlayer||!$('#courseVideoPlayer')){clearInterval(youtubeTimer);youtubeTimer=null;return}let state=youtubePlayer.getPlayerState(),time=youtubePlayer.getCurrentTime(),dur=youtubePlayer.getDuration();if(state===YT.PlayerState.PLAYING)recordVideoTime(enrollmentId,lesson,record,time,dur)},1000)},onStateChange:event=>{if(event.data===YT.PlayerState.PLAYING&&!record.completed)record.lastObservedPosition=youtubePlayer.getCurrentTime()}}})}
+function closeModalAfterLesson(enrollmentId){let modal=$('#modal');if(!modal||modal.classList.contains('hidden'))return;let text=$('#lessonProgressText');if(text)text.textContent='Lesson completed! The test unlocks after all required videos are completed.'}
+function closeCourseVideo(){if(youtubeTimer)clearInterval(youtubeTimer);youtubeTimer=null;if(youtubePlayer){youtubePlayer.destroy();youtubePlayer=null}window.courseVideoSeek=null;closeModal();active='courses';courseTab='learning';dashboard()}
+function startCourseTest(enrollmentId){let enrollment=findEnrollment(enrollmentId);if(!enrollment)return alert('Enrollment not found.');let completion=courseCompletion(enrollmentId);if(!completion.complete)return alert('Complete every required lesson before taking the test.');let questions=courseQuestions.filter(q=>q.courseId===enrollment.courseId);if(!questions.length)return alert('The Course Provider has not added test questions yet.');activeCourseTest={enrollmentId,courseId:enrollment.courseId,answers:{}};renderCourseTestQuestion(0)}
+function renderCourseTestQuestion(index){let test=activeCourseTest;if(!test)return;let questions=courseQuestions.filter(q=>q.courseId===test.courseId);if(index>=questions.length)return submitCourseTest();let q=questions[index];openModal('Course test · '+(index+1)+' of '+questions.length,`<p class="question">${esc(q.question)}</p><form onsubmit="answerCourseQuestion(event,${index})">${q.options.map((option,i)=>`<label class="card" style="display:block;margin:8px 0;cursor:pointer"><input type="radio" name="answer" value="${i}" required style="width:auto;margin-right:8px">${esc(option)}</label>`).join('')}<div class="form-actions"><button class="primary">${index===questions.length-1?'Submit test':'Next question'}</button></div></form><p class="muted">Your answers are graded when you submit the test.</p>`)}
+function answerCourseQuestion(e,index){e.preventDefault();if(!activeCourseTest)return;let value=new FormData(e.target).get('answer');if(value===null)return alert('Choose an answer before continuing.');activeCourseTest.answers[index]=Number(value);renderCourseTestQuestion(index+1)}
+function submitCourseTest(){let test=activeCourseTest;if(!test)return;let enrollment=findEnrollment(test.enrollmentId),questions=courseQuestions.filter(q=>q.courseId===test.courseId);if(!enrollment)return alert('Enrollment not found.');if(!courseCompletion(test.enrollmentId).complete){activeCourseTest=null;return alert('Complete every required lesson before taking the test.')}if(!questions.length||questions.some((_,i)=>!Number.isInteger(test.answers[i]))){activeCourseTest=null;return alert('The test could not be submitted because one or more answers are missing.')}let correct=questions.filter((q,i)=>test.answers[i]===Number(q.correctIndex)).length,score=Math.round(correct/questions.length*100),course=courses.find(c=>c.id===test.courseId),passingScore=Number(course?.passingScore)||70,passed=score>=passingScore,attempt={id:id(),enrollmentId:enrollment.id,courseId:course.id,userId:current.id,score,passed,correct,total:questions.length,submittedAt:new Date().toISOString()};testAttempts.unshift(attempt);activeCourseTest=null;if(passed)issueCourseCertificate(enrollment,course,attempt);persist();openModal('Course test result',`<div style="text-align:center"><div class="score">${score}%</div><span class="tag ${passed?'green':'red'}">${passed?'Course Successfully Completed':'Failed – Retake Test'}</span><p class="muted">${correct} of ${questions.length} correct · Passing score ${passingScore}%</p></div>${passed?`<button class="primary" onclick="closeModal();active='certificates';dashboard()">View certificate</button>`:`<button class="primary" onclick="startCourseTest('${enrollment.id}')">Retake Test</button>`}`)}
+function issueCourseCertificate(enrollment,course,attempt){if(!courseCompletion(enrollment.id).complete||!attempt.passed)return null;let existing=courseCertificates.find(c=>c.courseId===course.id&&c.userId===current.id);if(existing)return existing;let certificateId;do{certificateId='HW-'+id().toUpperCase()+id().toUpperCase()}while(courseCertificates.some(c=>c.certificateId===certificateId));let certificate={id:id(),enrollmentId:enrollment.id,certificateId,verificationCode:id().toUpperCase(),userId:current.id,learnerName:current.name,courseId:course.id,courseTitle:course.title,providerId:course.providerId,providerName:users.find(u=>u.id===course.providerId)?.name||'Course Provider',completionDate:new Date(attempt.submittedAt).toISOString(),score:attempt.score,attemptId:attempt.id,status:'valid'};courseCertificates.unshift(certificate);if(!current.profile)current.profile={};let earnedSkills=recommendationSkills(course.skillsCovered||'');current.profile.completedSkills=[...new Set([...(current.profile.completedSkills||[]),...earnedSkills])];if(earnedSkills.length){let existingSkills=recommendationSkills(current.profile.skills||'');current.profile.skills=[...new Set([...existingSkills,...earnedSkills])].join(', ')}users=users.map(user=>user.id===current.id?current:user);return certificate}
+function jobCertificatesView(){let mine=courseCertificates.filter(c=>c.userId===current.id);$('#view').innerHTML=head('My Certificates','Certificates are issued only after required video lessons are watched and a course test is passed.')+`<div class="notice">Certificates are demo records stored in this browser. Production verification requires a trusted backend.</div><div class="grid">${mine.map(c=>`<article class="card"><span class="tag green">Valid</span><h3>${esc(c.courseTitle)}</h3><p>Certificate ID: <b>${esc(c.certificateId)}</b></p><p>Score: ${Number(c.score)}% · ${esc(new Date(c.completionDate).toLocaleDateString())}</p><button class="secondary small" onclick="viewCourseCertificate('${c.certificateId}')">View certificate</button> <button class="primary small" onclick="downloadCourseCertificate('${c.certificateId}')">Download Certificate PDF</button></article>`).join('')||'<div class="card empty">Pass a course test to earn your first certificate.</div>'}</div>`}
+function viewCourseCertificate(certificateId){let c=courseCertificates.find(item=>item.certificateId===certificateId&&item.userId===current.id&&item.status==='valid');if(!c)return alert('Certificate not found or no longer valid.');openModal('Certificate of Course Completion',`<div style="border:6px double var(--blue);padding:24px;text-align:center;border-radius:12px"><div class="brand">Hire<span>Wise</span></div><p class="muted">CERTIFICATE OF COURSE COMPLETION</p><p>This certificate is proudly presented to</p><h2 style="color:var(--blue)">${esc(c.learnerName)}</h2><p>for successfully completing</p><h3>${esc(c.courseTitle)}</h3><p>Provided by ${esc(c.providerName)}</p><p>Completion date: ${esc(new Date(c.completionDate).toLocaleDateString())}<br>Final test score: ${Number(c.score)}%</p><p>Certificate ID: <b>${esc(c.certificateId)}</b><br>Verification code: <b>${esc(c.verificationCode)}</b></p><p class="muted">Authorized HireWise Representative · ${esc(c.providerName)}</p></div><button class="primary" style="margin-top:14px" onclick="downloadCourseCertificate('${c.certificateId}')">Download Certificate PDF</button>`)}
+function downloadCourseCertificate(certificateId){let certificate=courseCertificates.find(c=>c.certificateId===certificateId&&c.userId===current.id);if(!certificate||certificate.status!=='valid')return alert('Certificate not found or no longer valid.');let blob=new Blob([createCertificatePdf(certificate)],{type:'application/pdf'}),url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download=`${certificate.certificateId}.pdf`;document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+function createCertificatePdf(c){
+let date=new Date(c.completionDate).toLocaleDateString(undefined,{year:'numeric',month:'long',day:'numeric'}),commands=['0.09 0.15 0.32 RG 5 w 24 24 794 547 re S','0.46 0.33 0.85 RG 2 w 34 34 774 527 re S'];
+function text(value,x,y,size,color='0.09 0.15 0.32'){let safe=String(value||'').replace(/[^\x20-\x7E]/g,'?').replace(/([\\()])/g,'\\$1');commands.push(`BT /F1 ${size} Tf ${color} rg 1 0 0 1 ${x} ${y} Tm (${safe}) Tj ET`)}
+text('HireWise',355,530,24,'0.09 0.15 0.32');text('CERTIFICATE OF COURSE COMPLETION',235,480,19,'0.46 0.33 0.85');text('This certificate is proudly presented to',278,438,13,'0.35 0.40 0.52');text(c.learnerName,150,392,27,'0.19 0.34 0.84');commands.push('0.76 0.80 0.93 RG 1 w 120 380 m 722 380 l S');
+text('for successfully completing the course',290,345,13);let courseTitle=String(c.courseTitle||'');text(courseTitle.slice(0,68),Math.max(58,421-courseTitle.length*5),306,20);if(courseTitle.length>68)text(courseTitle.slice(68,136),245,282,13);
+text(`provided by ${c.providerName}`,300,255,13,'0.35 0.40 0.52');text(`Completion date: ${date}`,90,208,12);text(`Final test score: ${Number(c.score)}%`,90,183,12);text(`Verification code: ${c.verificationCode}`,90,158,12);text('HIREWISE VERIFIED',630,196,11,'0.46 0.33 0.85');text('Authorized HireWise Representative',90,91,11,'0.35 0.40 0.52');text('Course Provider',600,91,11,'0.35 0.40 0.52');
+commands.push('0.35 0.40 0.52 RG 1 w 80 110 m 330 110 l S','0.35 0.40 0.52 RG 1 w 550 110 m 800 110 l S');text(`Certificate ID: ${c.certificateId}`,332,55,10,'0.35 0.40 0.52');
+let stream=commands.join('\n')+'\n',objects=['<< /Type /Catalog /Pages 2 0 R >>','<< /Type /Pages /Kids [3 0 R] /Count 1 >>','<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>','<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>',`<< /Length ${stream.length} >>\nstream\n${stream}endstream`],pdf='%PDF-1.4\n',offsets=[0];
+objects.forEach((object,index)=>{offsets.push(pdf.length);pdf+=`${index+1} 0 obj\n${object}\nendobj\n`});let xrefOffset=pdf.length;pdf+=`xref\n0 ${objects.length+1}\n0000000000 65535 f \n`;for(let i=1;i<offsets.length;i++)pdf+=`${String(offsets[i]).padStart(10,'0')} 00000 n \n`;return pdf+`trailer\n<< /Size ${objects.length+1} /Root 1 0 R >>\nstartxref\n${xrefOffset}\n%%EOF`
+}
+function verifyCertificateView(){let search=new URLSearchParams(location.search).get('certificate')||window.certificateSearch||'';$('#view').innerHTML=head('Verify a certificate','Enter a HireWise certificate ID to check its demo record.')+`<div class="notice">This localStorage demo verifies records in this browser only. Production certificate verification must use a secure shared backend.</div><form onsubmit="event.preventDefault();searchCertificate(this.certificateId.value)"><div class="field full"><label>Certificate ID</label><input name="certificateId" required placeholder="HW-..." value="${esc(search)}"></div><div class="form-actions"><button class="primary">Verify certificate</button></div></form><div id="certificateVerificationResult"></div>`;if(search)searchCertificate(search)}
+function searchCertificate(value){let idValue=String(value||'').trim().toUpperCase(),certificate=courseCertificates.find(c=>c.certificateId.toUpperCase()===idValue),target=$('#certificateVerificationResult');window.certificateSearch=idValue;if(!target)return;target.innerHTML=certificate&&certificate.status==='valid'?`<div class="card" style="margin-top:16px"><span class="tag green">Valid certificate</span><h3>${esc(certificate.learnerName)}</h3><p>Course: ${esc(certificate.courseTitle)}</p><p>Completion date: ${esc(new Date(certificate.completionDate).toLocaleDateString())}</p><p>Provider: ${esc(certificate.providerName)} · Final score: ${Number(certificate.score)}%</p><p>Certificate ID: ${esc(certificate.certificateId)}</p></div>`:'<div class="card" style="margin-top:16px"><span class="tag red">Not verified</span><p>No valid certificate with that ID was found.</p></div>'}
+function providerLearnersView(){let ownCourseIds=new Set(courses.filter(c=>c.providerId===current.id).map(c=>c.id)),ownEnrollments=enrollments.filter(e=>ownCourseIds.has(e.courseId));$('#view').innerHTML=head('Learners & certificates','Review learner video progress, test results, and issued certificates.')+`<div class="notice">Demo records are stored in this browser. Learner names and attempts are not shared across browsers.</div><div class="grid">${ownEnrollments.map(e=>{let course=courses.find(c=>c.id===e.courseId),learner=users.find(u=>u.id===e.userId),completion=courseCompletionFor(e.id),attempt=testAttempts.find(a=>a.enrollmentId===e.id),certificate=courseCertificates.find(c=>c.enrollmentId===e.id||c.courseId===e.courseId&&c.userId===e.userId);return `<article class="card"><span class="tag">${esc(course?.title||e.courseTitle||'Course')}</span><h3>${esc(learner?.name||'Learner account unavailable')}</h3><p>Video lessons: ${completion.done}/${completion.total} · ${completion.percent}%</p><p>Latest test: ${attempt?`${attempt.score}% · ${attempt.passed?'Passed':'Failed'}`:'Not submitted'}</p><p>Certificate: ${certificate?esc(certificate.certificateId):'Not issued'}</p></article>`}).join('')||'<div class="card empty">No learners enrolled in your courses yet.</div>'}</div>`}
+function courseCompletionFor(enrollmentId){let enrollment=enrollments.find(e=>e.id===enrollmentId);if(!enrollment)return{done:0,total:0,percent:0,complete:false};let lessons=getCourseLessons(enrollment.courseId),done=0,watchedTotal=0;lessons.forEach(lesson=>{let record=videoProgress.find(p=>p.enrollmentId===enrollmentId&&p.lessonId===lesson.id&&p.userId===enrollment.userId);if(record?.completed){done++;watchedTotal+=100}else if(record?.duration)watchedTotal+=Math.min(100,watchedCoverage(record)/record.duration*100)});return{done,total:lessons.length,percent:lessons.length?Math.round(watchedTotal/lessons.length):0,complete:lessons.length>0&&done===lessons.length}}
+function jobseekerCourses(){coursesView()}
+function setCourseTab(tab){courseTab=tab==='learning'?'learning':'catalog';jobseekerCourses()}
+function courseProgress(enrollment){return courseCompletion(enrollment.id).percent}
+function courseVideoLink(course){return isWebUrl(course.videoLink)?`<a href="${esc(course.videoLink)}" target="_blank" rel="noopener noreferrer">Watch course video ↗</a>`:'<span class="muted">Video link unavailable.</span>'}
+function coursesView(){
+let mine=enrollments.filter(e=>e.userId===current.id),categories=[...new Set(courses.map(c=>c.category).filter(Boolean))].sort(),roles=[...new Set(courses.map(c=>c.jobRole).filter(Boolean))].sort(),content='';
+if(courseTab==='learning'){
+content=mine.map(e=>{
+let c=courses.find(x=>x.id===e.courseId),progress=courseProgress(e),title=c?.title||e.courseTitle||'Course unavailable';
+if(!c)return `<article class="card"><span class="tag red">Course unavailable</span><h3>${esc(title)}</h3><div class="progress"><span style="width:${progress}%"></span></div><p class="muted">${progress===100?'1 of 1 lessons completed':'0 of 1 lessons completed'} · ${progress}% complete</p></article>`;
+let provider=users.find(u=>u.id===c.providerId)?.name||'Course Provider',lessons=getCourseLessons(c.id),completion=courseCompletion(e.id),attempt=testAttempts.find(a=>a.enrollmentId===e.id),certificate=courseCertificates.find(cert=>cert.enrollmentId===e.id||cert.courseId===e.courseId&&cert.userId===current.id);
+return `<article class="card"><img class="course-thumb" src="${esc(c.thumbnail)}" alt="${esc(c.title)}"><span class="tag">${esc(c.category)}</span><span class="tag green">${esc(c.jobRole)}</span><h3>${esc(c.title)}</h3><p class="muted">Provided by ${esc(provider)}</p><p class="course-description">${esc(c.description)}</p><div class="progress" style="margin-top:14px"><span style="width:${completion.percent}%"></span></div><p class="muted">Videos completed: ${completion.done} of ${completion.total} · ${completion.percent}%</p><h4>Required lessons</h4>${lessons.map(lesson=>{let done=lessonCompleted(e.id,lesson),record=videoProgress.find(p=>p.enrollmentId===e.id&&p.lessonId===lesson.id&&p.userId===current.id),watchedPercent=record?.duration?Math.min(100,Math.round(watchedCoverage(record)/record.duration*100)):0;return `<div class="row" style="padding:8px 0;border-bottom:1px solid var(--line)"><span>${esc(lesson.title)} · ${done?'Completed':watchedPercent+'% watched'}</span><button class="secondary small" onclick="openCourseLesson('${e.id}','${lesson.id}')">${done?'Review video':record?.lastPosition?'Resume video':'Watch video'}</button></div>`}).join('')}<p><b>Test:</b> ${attempt?`${attempt.passed?'Passed':'Failed'} · ${attempt.score}%`:completion.complete?'Ready to take':'Locked until all videos are complete'}</p><div class="actions">${completion.complete&&courseQuestions.some(q=>q.courseId===c.id)?`<button class="primary small" onclick="startCourseTest('${e.id}')">${attempt?.passed?'Retake Test':attempt?'Retake Test':'Take Test'}</button>`:''}${certificate?`<button class="secondary small" onclick="downloadCourseCertificate('${certificate.certificateId}')">Download Certificate</button>`:''}</div></article>`
+}).join('')||'<div class="card empty">You have not enrolled in any courses yet. Browse available courses to get started.</div>';
+}else{
+content=courses.map(c=>{
+let enrolled=mine.some(e=>e.courseId===c.id),provider=users.find(u=>u.id===c.providerId)?.name||'Course Provider';
+return `<article class="card" data-course-card data-title="${esc((c.title||'').toLowerCase())}" data-category="${esc((c.category||'').toLowerCase())}" data-role="${esc((c.jobRole||'').toLowerCase())}"><img class="course-thumb" src="${esc(c.thumbnail)}" alt="${esc(c.title)}"><span class="tag">${esc(c.category)}</span><span class="tag green">${esc(c.jobRole)}</span><h3>${esc(c.title)}</h3><p class="muted">Provided by ${esc(provider)}</p><p class="course-description">${esc(c.description)}</p>${courseVideoLink(c)}<div style="margin-top:14px">${enrolled?'<span class="tag green">Enrolled</span> <button class="secondary small" onclick="setCourseTab(\'learning\')">My Learning</button>':`<button class="primary small" onclick="enrollCourse('${c.id}')">Enroll</button>`}</div></article>`
+}).join('');
+if(!content)content='<div class="card empty">No courses are available yet. Check back later.</div>';
+}
+let filters=courseTab==='catalog'&&courses.length?`<div class="card" style="margin-bottom:15px"><div class="grid three"><div class="field"><label for="courseSearch">Search by title</label><input id="courseSearch" type="search" placeholder="Search course titles..." oninput="filterCourseCards()"></div><div class="field"><label for="courseCategory">Category</label><select id="courseCategory" onchange="filterCourseCards()"><option value="">All categories</option>${categories.map(x=>`<option value="${esc(x.toLowerCase())}">${esc(x)}</option>`).join('')}</select></div><div class="field"><label for="courseRole">Job role</label><select id="courseRole" onchange="filterCourseCards()"><option value="">All job roles</option>${roles.map(x=>`<option value="${esc(x.toLowerCase())}">${esc(x)}</option>`).join('')}</select></div></div></div><div id="courseNoResults" class="card empty hidden">No courses match your search and filters.</div>`:'';
+$('#view').innerHTML=head('Courses',courseTab==='learning'?'Continue learning and track your course progress.':'Explore courses that match your career goals.')+`<div class="actions" style="margin:0 0 16px"><button class="${courseTab==='catalog'?'primary':'secondary'} small" onclick="setCourseTab('catalog')">Available Courses</button><button class="${courseTab==='learning'?'primary':'secondary'} small" onclick="setCourseTab('learning')">My Learning (${mine.length})</button></div>${filters}<div class="grid" id="courseCards">${content}</div>`
+}
+function filterCourseCards(){let search=$('#courseSearch').value.trim().toLowerCase(),category=$('#courseCategory').value,role=$('#courseRole').value,cards=Array.from(document.querySelectorAll('[data-course-card]'));let visible=0;cards.forEach(card=>{let matches=card.dataset.title.includes(search)&&(!category||card.dataset.category===category)&&(!role||card.dataset.role===role);card.classList.toggle('hidden',!matches);if(matches)visible++});let empty=$('#courseNoResults');if(empty)empty.classList.toggle('hidden',visible>0)}
+function enrollCourse(courseId){if(current.role!=='jobseeker')return alert('Only Job Seekers can enroll in courses.');let course=courses.find(c=>c.id===courseId);if(!course)return alert('This course is no longer available.');if(enrollments.some(e=>e.userId===current.id&&e.courseId===courseId)){active='courses';courseTab='learning';dashboard();return}enrollments.unshift({id:id(),userId:current.id,courseId,courseTitle:course.title,completedLessons:[],enrolledAt:new Date().toISOString(),lastAccessed:null});persist();active='courses';courseTab='learning';dashboard()}
+function resumeCourse(enrollmentId){let enrollment=findEnrollment(enrollmentId);if(!enrollment)return alert('Enrollment not found.');let lessons=getCourseLessons(enrollment.courseId),next=lessons.find(lesson=>!lessonCompleted(enrollmentId,lesson))||lessons[lessons.length-1];if(!next)return alert('This course has no available lessons.');enrollment.lastAccessed=new Date().toISOString();persist();openCourseLesson(enrollmentId,next.id)}
+function head(title,sub,action=''){return `<div class="pagehead"><div><h1>${title}</h1><div class="muted">${sub}</div></div>${action}</div>`}
+function jobseekerOverview(){overview();$('#view').insertAdjacentHTML('beforeend',courseRecommendationsPanel())}
+function recommendationText(value){return String(value||'').toLowerCase().replace(/[^a-z0-9+#.]+/g,' ').replace(/\s+/g,' ').trim()}
+function recommendationSkills(value){return [...new Set(String(value||'').split(/[,;\n|]/).map(recommendationText).filter(Boolean))]}
+function textHasSkill(text,skill){let haystack=` ${recommendationText(text)} `,needle=` ${recommendationText(skill)} `;return Boolean(needle.trim())&&haystack.includes(needle)}
+function recommendationRoleScore(targetRole,course){let target=recommendationText(targetRole),courseRole=recommendationText(course.jobRole||'');if(!target||!courseRole)return 0;if(target===courseRole)return 30;if(courseRole.split(' ').length>1&&(target.includes(courseRole)||courseRole.includes(target)))return 24;let ignored=['developer','engineer','analyst','designer','specialist','manager','intern','senior','junior','associate','and','the'];let targetWords=target.split(' ').filter(x=>!ignored.includes(x)),courseWords=new Set(courseRole.split(' ').filter(x=>!ignored.includes(x)));let shared=targetWords.filter(x=>courseWords.has(x)).length;return Math.min(20,shared*8)}
+function getCourseRecommendations(){
+let activeJobs=jobs.filter(j=>j.active),selectedJob=activeJobs.find(j=>j.id===current.recommendationJobId)||null,careerRole=current.profile?.preferredRole||'',targetRole=selectedJob?.title||careerRole,requiredSkills=recommendationSkills(selectedJob?.skills||''),knownSkills=recommendationSkills([current.profile?.skills,current.profile?.languages,current.profile?.completedSkills].filter(Boolean).join(',')),missingSkills=requiredSkills.filter(skill=>!knownSkills.some(known=>textHasSkill(known,skill)||textHasSkill(skill,known))),latestInterview=read('hw_results').find(result=>result.userId===current.id)||null;
+let skillWeight=latestInterview?(latestInterview.score<60?55:latestInterview.score<80?45:35):40,interviewScore=latestInterview?(latestInterview.score<60?12:latestInterview.score<80?6:0):0;
+let recommendations=courses.map(course=>{
+let courseText=[course.skillsCovered,course.title,course.description,course.category,course.jobRole].join(' '),coveredSkills=missingSkills.filter(skill=>textHasSkill(courseText,skill)),careerRoleScore=recommendationRoleScore(careerRole,course),selectedJobRoleScore=selectedJob?recommendationRoleScore(selectedJob.title,course):0,roleScore=Math.min(40,careerRoleScore+Math.round(selectedJobRoleScore/2)),enrollment=enrollments.find(e=>e.userId===current.id&&e.courseId===course.id),progress=enrollment?courseProgress(enrollment):0,learningScore=!enrollment?6:progress===100?-12:12,courseAttempt=testAttempts.find(a=>a.userId===current.id&&a.courseId===course.id),testScoreWeight=courseAttempt?(courseAttempt.passed?-8:12):0;
+if(!roleScore&&!coveredSkills.length)return null;
+let reasons=[];
+if(careerRoleScore)reasons.push(`Career-role match: ${careerRole}.`);
+if(selectedJobRoleScore)reasons.push(`Selected-job match: ${selectedJob.title}.`);
+if(coveredSkills.length)reasons.push(`Builds missing skills: ${coveredSkills.join(', ')}.`);
+if(enrollment)reasons.push(progress===100?'All required videos completed.':`Continue learning (${progress}% video progress).`);else reasons.push('Not yet started.');
+if(courseAttempt)reasons.push(`Previous course test: ${courseAttempt.score}% (${courseAttempt.passed?'passed':'retake recommended'}).`);
+if(latestInterview)reasons.push(`Uses your latest AI interview score (${latestInterview.score}/100) to balance skill-gap recommendations.`);
+let score=Math.max(0,Math.min(100,roleScore+(missingSkills.length?Math.round(skillWeight*coveredSkills.length/missingSkills.length):0)+learningScore+interviewScore+testScoreWeight));
+return{course,enrollment,progress,coveredSkills,score,reasons}
+}).filter(Boolean).sort((a,b)=>b.score-a.score);
+return{activeJobs,selectedJob,targetRole,requiredSkills,missingSkills,latestInterview,recommendations}
+}
+function selectRecommendationJob(jobId){if(jobId&&!jobs.some(j=>j.id===jobId&&j.active))return alert('Selected job is no longer available.');current.recommendationJobId=jobId;users=users.map(user=>user.id===current.id?current:user);persist();let panel=$('#courseRecommendations');if(panel)panel.outerHTML=courseRecommendationsPanel()}
+function courseRecommendationsPanel(){let data=getCourseRecommendations(),jobOptions=data.activeJobs.map(job=>{let company=companies.find(c=>c.id===job.companyId)?.companyName||'Company';return `<option value="${esc(job.id)}" ${job.id===data.selectedJob?.id?'selected':''}>${esc(job.title)} · ${esc(company)}</option>`}).join(''),missing=data.selectedJob?data.missingSkills.length?`Missing skills for this job: ${data.missingSkills.map(esc).join(', ')}`:'Your profile skills cover the listed requirements.':data.targetRole?'Using your selected career role; choose a job to include its required skills.':'Add a preferred role to your profile or select a job to get recommendations.',interviewNote=data.latestInterview?`Latest AI interview score: ${Number(data.latestInterview.score)||0}/100.`:'No AI interview result yet; recommendations will use role, skill gaps, and course progress.';let cards=data.recommendations.slice(0,3).map(item=>{let c=item.course,provider=users.find(user=>user.id===c.providerId)?.name||'Course Provider',action=item.enrollment?`<button class="primary small" onclick="resumeCourse('${item.enrollment.id}')">Resume Learning</button>`:`<button class="primary small" onclick="enrollCourse('${c.id}')">Enroll</button>`;return `<article class="card"><img class="course-thumb" src="${esc(c.thumbnail)}" alt="${esc(c.title)}"><span class="tag">Match score ${item.score}</span><span class="tag">${esc(c.jobRole)}</span><h3>${esc(c.title)}</h3><p class="muted">Provided by ${esc(provider)}</p><p>${item.reasons.map(esc).join(' ')}</p>${courseVideoLink(c)}<div class="actions">${action}</div></article>`}).join('');return `<section class="card" id="courseRecommendations"><div class="row"><div><h2>AI course recommendations</h2><p class="muted">Rule-based demo · no AI API is connected.</p></div><span class="tag">Demo</span></div><div class="field" style="max-width:520px;margin:12px 0"><label for="recommendationJob">Selected job (optional)</label><select id="recommendationJob" onchange="selectRecommendationJob(this.value)"><option value="">Use my career role${data.targetRole&&!data.selectedJob?' · '+esc(data.targetRole):''}</option>${jobOptions}</select></div><p class="muted">${esc(missing)} ${esc(interviewNote)}</p>${!data.targetRole?`<p class="muted">Set a preferred role in your profile to personalize recommendations.</p><button class="secondary small" onclick="active='profile';dashboard()">Update my profile</button>`:''}<div class="grid">${cards||'<div class="card empty">No close course matches yet. Providers can add skills covered to improve matching.</div>'}</div><button class="secondary small" style="margin-top:14px" onclick="active='courses';courseTab='catalog';dashboard()">Browse all courses</button></section>`}
+function overview(){let isC=current.role==='company';let myJobs=jobs.filter(j=>j.companyId===current.id),myApps=isC?applications.filter(a=>a.companyId===current.id):applications.filter(a=>a.userId===current.id),myInts=interviews.filter(i=>isC?i.companyId===current.id:i.userId===current.id);$('#view').innerHTML=head(`Good day, ${esc(current.name.split(' ')[0])} 👋`,isC?'Here is what is happening with your recruitment activity.':'Your next opportunity could be one application away.')+`<div class="stats"><div class="stat"><b>${isC?myJobs.length:companies.length}</b><span>${isC?'Active vacancies':'Registered companies'}</span></div><div class="stat"><b>${myApps.length}</b><span>${isC?'Applications received':'Applications submitted'}</span></div><div class="stat"><b>${myInts.length}</b><span>Interviews</span></div></div><div class="notice">Demo note: this website stores demo data in this browser. Google Meet creation, email delivery and live AI services need external API credentials and backend integration.</div><div class="grid"><div class="card"><h3>${isC?'Post a new vacancy':'Explore opportunities'}</h3><p>${isC?'Publish a role and start receiving candidate applications.':'Browse registered companies and find a role that matches your skills.'}</p><button class="primary" onclick="active='${isC?'jobs':'companies'}';dashboard()">${isC?'Add vacancy':'Browse companies'}</button></div><div class="card"><h3>${isC?'Review candidates':'Prepare for an interview'}</h3><p>${isC?'Check submitted portfolios and update application status.':'Try a profession-based practice interview and receive feedback.'}</p><button class="secondary" onclick="${isC?`active='applications';dashboard()`:`startPractice()`}">${isC?'View applications':'Start AI practice interview'}</button></div></div>`}
+function profileForm(){let role=current.role;openModal('Complete your profile',role==='jobseeker'?`<form onsubmit="saveProfile(event)"><div class="field"><label>Phone</label><input name="phone" required></div><div class="field"><label>Location</label><input name="location" required></div><div class="field"><label>Qualification</label><input name="qualification" required placeholder="B.E / B.Sc / Diploma"></div><div class="field"><label>College / University</label><input name="college"></div><div class="field"><label>Department / specialization</label><input name="department"></div><div class="field"><label>Graduation year</label><input name="year" type="number"></div><div class="field full"><label>Technical skills</label><input name="skills" placeholder="Python, HTML, SQL"></div><div class="field"><label>Programming languages</label><input name="languages"></div><div class="field"><label>Certifications</label><input name="certifications"></div><div class="field"><label>Experience</label><input name="experience" placeholder="Fresher / 1 year"></div><div class="field"><label>Preferred job role</label><input name="preferredRole" required placeholder="Python Developer"></div><div class="field full"><label>Resume (file name stored in this demo)</label><input type="file" name="resume"></div><div class="form-actions"><button class="primary">Save profile</button></div></form>`:`<form onsubmit="saveCompany(event)"><div class="field"><label>Company name</label><input name="companyName" required></div><div class="field"><label>Industry</label><input name="industry" required></div><div class="field"><label>Company email</label><input name="companyEmail" type="email" required></div><div class="field"><label>Contact number</label><input name="phone"></div><div class="field"><label>Location</label><input name="location" required></div><div class="field"><label>Website</label><input name="website" type="url" placeholder="https://"></div><div class="field"><label>HR / recruiter name</label><input name="hr"></div><div class="field full"><label>Company description</label><textarea name="description"></textarea></div><div class="form-actions"><button class="primary">Save company profile</button></div></form>`)}
+function saveProfile(e){e.preventDefault();let d=Object.fromEntries(new FormData(e.target));d.resume=e.target.resume.files[0]?.name||'';current.profile=d;users=users.map(u=>u.id===current.id?current:u);persist();closeModal();dashboard()}
+function saveCompany(e){e.preventDefault();let d=Object.fromEntries(new FormData(e.target));current.company=d;companies=companies.filter(c=>c.ownerId!==current.id);companies.push({id:id(),ownerId:current.id,...d});users=users.map(u=>u.id===current.id?current:u);persist();closeModal();dashboard()}
+function profileView(){if(!current.profile){$('#view').innerHTML=head('My profile','Complete your details to help recruiters understand your background.')+`<div class="card"><p>Your profile is not complete yet.</p><button class="primary" onclick="profileForm()">Create my profile</button></div>`;return}let p=current.profile,certs=courseCertificates.filter(c=>c.userId===current.id);$('#view').innerHTML=head('My profile','Your professional information',`<button class="secondary" onclick="profileForm()">Edit profile</button>`)+`<div class="card"><h3>${esc(current.name)}</h3><p>${esc(p.preferredRole||'')}</p><div class="grid"><p><b>Qualification</b><br>${esc(p.qualification)}</p><p><b>College</b><br>${esc(p.college)}</p><p><b>Location</b><br>${esc(p.location)}</p><p><b>Skills, including completed course skills</b><br>${esc(p.skills)}</p><p><b>Experience</b><br>${esc(p.experience)}</p><p><b>Resume</b><br>${esc(p.resume||'Not uploaded')}</p></div><h3>Course certificates (${certs.length})</h3>${certs.map(c=>`<p>${esc(c.courseTitle)} · ${Number(c.score)}% · ${esc(c.certificateId)} <button class="secondary small" onclick="downloadCourseCertificate('${c.certificateId}')">Download</button></p>`).join('')||'<p class="muted">No course certificates yet.</p>'}</div>`}
+function companyProfile(){let c=companies.find(x=>x.ownerId===current.id);$('#view').innerHTML=head('Company profile','Manage your public company information',`<button class="secondary" onclick="profileForm()">Edit company profile</button>`)+(c?`<div class="card"><div class="company-top"><div class="company-mark">${esc(c.companyName.slice(0,1).toUpperCase())}</div><div><h3>${esc(c.companyName)}</h3><span class="muted">${esc(c.industry)} · ${esc(c.location)}</span></div></div><p>${esc(c.description)}</p><p>${esc(c.companyEmail)} · ${esc(c.website)}</p></div>`:`<div class="card"><p>Set up your company profile to publish vacancies.</p><button class="primary" onclick="profileForm()">Create company profile</button></div>`)}
+function companiesView(){let q=window.companySearch||'';let list=companies.filter(c=>(c.companyName+' '+c.industry+' '+c.location).toLowerCase().includes(q.toLowerCase()));$('#view').innerHTML=head('Browse companies','Explore registered employers and their open positions.')+`<div class="field" style="margin-bottom:16px"><input placeholder="Search company, industry or location..." value="${esc(q)}" oninput="window.companySearch=this.value;companiesView()"></div><div class="grid">${list.map(c=>`<div class="card"><div class="company-top"><div class="company-mark">${esc(c.companyName.slice(0,1).toUpperCase())}</div><div><h3>${esc(c.companyName)}</h3><span class="muted">${esc(c.industry)} · ${esc(c.location)}</span></div></div><p>${esc(c.description||'No description provided.')}</p><span class="tag">${jobs.filter(j=>j.companyId===c.id&&j.active).length} open roles</span><button class="secondary small" onclick="companyDetail('${c.id}')">View company</button></div>`).join('')||`<div class="card empty">No companies found yet. Check back later.</div>`}</div>`}
+function companyDetail(cid){let c=companies.find(x=>x.id===cid);if(!c)return;let js=jobs.filter(j=>j.companyId===cid&&j.active);openModal(c.companyName,`<p class="muted">${esc(c.industry)} · ${esc(c.location)}</p><p>${esc(c.description||'')}</p><h3>Open vacancies</h3>${js.map(j=>`<div class="card" style="margin:10px 0"><h3>${esc(j.title)}</h3><p>${esc(j.description)}</p><span class="tag">${esc(j.type)}</span><span class="tag">${esc(j.location)}</span><p><b>Skills:</b> ${esc(j.skills)}</p><button class="primary small" onclick="closeModal();applyFor('${j.id}')">Apply now</button></div>`).join('')||'<p class="muted">No active vacancies at the moment.</p>'}`)}
+function jobsView(){let list=current.role==='company'?jobs.filter(j=>j.companyId===current.id):jobs.filter(j=>j.active);$('#view').innerHTML=head(current.role==='company'?'Manage vacancies':'Available job vacancies',current.role==='company'?'Create, update and manage your open roles.':'Explore current opportunities from registered companies.',current.role==='company'?`<button class="primary" onclick="jobForm()">+ Add vacancy</button>`:'')+`<div class="grid">${list.map(j=>{let c=companies.find(x=>x.id===j.companyId);return `<div class="card"><div class="row"><span class="tag">${esc(j.type)}</span>${current.role==='company'?`<span class="pill">${j.active?'Active':'Inactive'}</span>`:''}</div><h3>${esc(j.title)}</h3><div class="muted">${esc(c?.companyName||'Company')} · ${esc(j.location)}</div><p>${esc(j.description)}</p><p><b>Qualification:</b> ${esc(j.qualification)}<br><b>Skills:</b> ${esc(j.skills)}<br><b>Experience:</b> ${esc(j.experience)}</p>${current.role==='company'?`<button class="secondary small" onclick="jobForm('${j.id}')">Edit</button> <button class="ghost small" onclick="toggleJob('${j.id}')">${j.active?'Deactivate':'Activate'}</button> <button class="danger small" onclick="deleteJob('${j.id}')">Delete</button>`:`<button class="primary small" onclick="applyFor('${j.id}')">Apply now</button>`}</div>`}).join('')||`<div class="card empty">No vacancies to show.</div>`}</div>`}
+function jobForm(jid=''){let j=jobs.find(x=>x.id===jid)||{};openModal(jid?'Edit vacancy':'Add a vacancy',`<form onsubmit="saveJob(event,'${jid}')"><div class="field"><label>Job title</label><input name="title" required value="${esc(j.title||'')}"></div><div class="field"><label>Employment type</label><select name="type"><option ${j.type==='Full-time'?'selected':''}>Full-time</option><option ${j.type==='Part-time'?'selected':''}>Part-time</option><option ${j.type==='Internship'?'selected':''}>Internship</option><option ${j.type==='Contract'?'selected':''}>Contract</option></select></div><div class="field full"><label>Job description</label><textarea name="description" required>${esc(j.description||'')}</textarea></div><div class="field"><label>Required qualification</label><input name="qualification" value="${esc(j.qualification||'')}" required></div><div class="field"><label>Required skills</label><input name="skills" value="${esc(j.skills||'')}" required placeholder="Python, SQL"></div><div class="field"><label>Experience</label><input name="experience" value="${esc(j.experience||'Fresher')}"></div><div class="field"><label>Number of vacancies</label><input name="count" type="number" min="1" value="${j.count||1}"></div><div class="field"><label>Salary range</label><input name="salary" value="${esc(j.salary||'')}"></div><div class="field"><label>Job location</label><input name="location" value="${esc(j.location||'')}"></div><div class="field"><label>Application deadline</label><input name="deadline" type="date" value="${esc(j.deadline||'')}"></div><div class="form-actions"><button class="primary">Save vacancy</button></div></form>`)}
+function saveJob(e,jid){e.preventDefault();let d=Object.fromEntries(new FormData(e.target));if(jid){jobs=jobs.map(j=>j.id===jid?{...j,...d}:j)}else jobs.unshift({id:id(),companyId:current.id,...d,active:true});persist();closeModal();dashboard()}
+function toggleJob(jid){jobs=jobs.map(j=>j.id===jid?{...j,active:!j.active}:j);persist();dashboard()}
+function deleteJob(jid){if(confirm('Delete this vacancy?')){jobs=jobs.filter(j=>j.id!==jid);persist();dashboard()}}
+function applyFor(jid){let j=jobs.find(x=>x.id===jid);if(!j)return;if(!current.profile){alert('Please complete your job seeker profile first.');profileForm();return}if(applications.some(a=>a.userId===current.id&&a.jobId===jid)){alert('You have already applied for this vacancy.');return}openModal('Apply for '+j.title,`<form onsubmit="submitApplication(event,'${jid}')"><div class="field full"><label>Upload portfolio</label><input type="file" name="portfolio" required></div><div class="field full"><label>Upload resume (optional)</label><input type="file" name="resume"></div><div class="field full"><label>Message to recruiter</label><textarea name="message" placeholder="Tell the company why you are interested..."></textarea></div><div class="form-actions"><button class="primary">Submit application</button></div></form><p class="muted">Demo mode stores file names only. A deployed system needs secure file storage.</p>`)}
+function submitApplication(e,jid){e.preventDefault();let j=jobs.find(x=>x.id===jid),c=companies.find(x=>x.id===j.companyId),f=e.target;let a={id:id(),userId:current.id,companyId:j.companyId,jobId:jid,portfolio:f.portfolio.files[0]?.name||'',resume:f.resume.files[0]?.name||'',message:f.message.value,status:'Application Submitted',date:new Date().toLocaleDateString()};applications.unshift(a);notify(j.companyId,'New application received for '+j.title+' from '+current.name);persist();closeModal();alert('Application submitted successfully!');active='applications';dashboard()}
+function applicationsView(){let list=applications.filter(a=>current.role==='company'?a.companyId===current.id:a.userId===current.id);$('#view').innerHTML=head(current.role==='company'?'Candidate applications':'My applications','Track application progress and review submitted portfolios.')+`<div class="card">${list.map(a=>{let j=jobs.find(x=>x.id===a.jobId),u=users.find(x=>x.id===a.userId);return `<div style="padding:14px 0;border-bottom:1px solid var(--line)"><div class="row"><div><b>${esc(current.role==='company'?u?.name:j?.title)}</b><div class="muted">${esc(j?.title||'Vacancy')} · ${esc(a.date)}</div></div><span class="tag ${a.status==='Selected'?'green':''}">${esc(a.status)}</span></div><p class="muted">Portfolio: ${esc(a.portfolio)} ${a.resume?'· Resume: '+esc(a.resume):''}</p>${current.role==='company'?`<p>${esc(a.message)}</p><button class="secondary small" onclick="updateApp('${a.id}','Shortlisted')">Shortlist</button> <button class="ghost small" onclick="scheduleInterview('${a.id}')">Schedule interview</button> <button class="danger small" onclick="updateApp('${a.id}','Rejected')">Reject</button>`:''}</div>`}).join('')||'<div class="empty">No applications yet.</div>'}</div>`}
+function updateApp(aid,status){let a=applications.find(x=>x.id===aid);a.status=status;notify(a.userId,'Your application status is now: '+status);persist();dashboard()}
+function scheduleInterview(aid){let a=applications.find(x=>x.id===aid);openModal('Schedule interview',`<form onsubmit="saveInterview(event,'${aid}')"><div class="field"><label>Interview date</label><input type="date" name="date" required min="${new Date().toISOString().slice(0,10)}"></div><div class="field"><label>Time (10 AM–7 PM)</label><input type="time" name="time" min="10:00" max="19:00" required></div><div class="field full"><label>Meeting link (optional)</label><input name="link" type="url" placeholder="Add genuine Google Meet link after creating it"></div><div class="form-actions"><button class="primary">Confirm schedule</button></div></form><p class="muted">This demo lets the recruiter add a meeting URL. It does not create a Google Meet link automatically.</p>`)}
+function saveInterview(e,aid){e.preventDefault();let f=Object.fromEntries(new FormData(e.target));if(f.time<'10:00'||f.time>'19:00')return alert('Choose a time between 10:00 AM and 7:00 PM.');let a=applications.find(x=>x.id===aid),j=jobs.find(x=>x.id===a.jobId),it={id:id(),applicationId:aid,userId:a.userId,companyId:a.companyId,jobId:a.jobId,date:f.date,time:f.time,link:f.link,status:'Scheduled'};interviews.unshift(it);a.status='Interview Scheduled';notify(a.userId,'Interview scheduled for '+j.title+' on '+f.date+' at '+f.time);persist();closeModal();dashboard()}
+function interviewsView(){let list=interviews.filter(i=>current.role==='company'?i.companyId===current.id:i.userId===current.id);$('#view').innerHTML=head('Interview schedule','View scheduled interviews and launch practice assessments.')+`<div class="grid">${list.map(i=>{let j=jobs.find(x=>x.id===i.jobId),u=users.find(x=>x.id===i.userId);return `<div class="card"><span class="tag green">${esc(i.status)}</span><h3>${esc(j?.title||'Interview')}</h3><p>${current.role==='company'?'Candidate: '+esc(u?.name):'Company: '+esc(companies.find(c=>c.id===i.companyId)?.companyName||'Company')}<br>${esc(i.date)} · ${esc(i.time)}</p>${i.link?`<a href="${esc(i.link)}" target="_blank" rel="noopener">Open meeting link ↗</a>`:'<span class="muted">Meeting link not added yet.</span>'}${current.role==='jobseeker'?`<div style="margin-top:14px"><button class="primary small" onclick="startPractice('${i.id}')">Start AI interview practice</button></div>`:''}</div>`}).join('')||'<div class="card empty">No interviews scheduled yet.</div>'}</div><div class="notice" style="margin-top:15px">AI interview practice runs inside this website in demo mode. It does not join or record a Google Meet call.</div>`}
+const questionSets={
+'python developer':['Introduce yourself and explain why you are interested in this Python Developer role.','What is the difference between a list and a tuple in Python?','How would you find whether a number is prime? Explain your approach.','What is exception handling, and when would you use it?','Describe how you would debug a Python program that gives an unexpected output.'],
+'web developer':['Introduce yourself and describe a web project you have worked on.','What is the difference between HTML, CSS and JavaScript?','Explain the difference between frontend and backend development.','What is a primary key and why is it useful in a database?','How would you make a website responsive on mobile devices?'],
+'default':['Introduce yourself and tell us about your preferred job role.','What are your strongest skills for this position?','Describe a project or task where you solved a difficult problem.','How do you learn a new tool or technology?','Why should a company consider you for this role?']};
+function startPractice(interviewId=''){let role=(current.profile?.preferredRole||'').toLowerCase();let key=role.includes('python')?'python developer':role.includes('web')?'web developer':'default';interviewAnswers=[];interviewIndex=0;window.practiceInterviewId=interviewId;window.practiceQuestions=questionSets[key];showQuestion()}
+function showQuestion(){let q=window.practiceQuestions[interviewIndex];if(!q){finishPractice();return}openModal('AI interview · Question '+(interviewIndex+1)+' of '+window.practiceQuestions.length,`<div class="progress"><span style="width:${interviewIndex/window.practiceQuestions.length*100}%"></span></div><div class="question">${esc(q)}</div><div class="field"><label>Your answer</label><textarea id="answerBox" rows="5" placeholder="Type your answer here..."></textarea></div><div class="row" style="margin-top:12px"><button class="ghost small" onclick="speakQuestion()">🔊 Read question</button><button class="primary" onclick="nextAnswer()">Submit answer →</button></div><p class="muted">You can type your response. Voice input requires browser speech-recognition support.</p><button class="secondary small" onclick="voiceAnswer()">🎙 Use voice input</button>`)}
+function speakQuestion(){if('speechSynthesis'in window){let u=new SpeechSynthesisUtterance(window.practiceQuestions[interviewIndex]);speechSynthesis.speak(u)}}
+function voiceAnswer(){let SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return alert('Speech recognition is not supported in this browser. Please type your answer.');let r=new SR();r.lang='en-IN';r.onresult=e=>$('#answerBox').value=e.results[0][0].transcript;r.start()}
+function nextAnswer(){let a=$('#answerBox').value.trim();if(a.length<5)return alert('Please enter a little more detail before submitting.');interviewAnswers.push(a);interviewIndex++;showQuestion()}
+function finishPractice(){let avg=interviewAnswers.reduce((s,a)=>s+Math.min(20,Math.max(5,a.split(/\s+/).length/5)),0)/interviewAnswers.length;let score=Math.min(100,Math.round(avg*5));let result={id:id(),userId:current.id,interviewId:window.practiceInterviewId||'',role:current.profile?.preferredRole||'General',date:new Date().toLocaleDateString(),score,passed:score>=60,answers:interviewAnswers};let results=read('hw_results');results.unshift(result);save('hw_results',results);if(window.practiceInterviewId){let it=interviews.find(i=>i.id===window.practiceInterviewId);if(it)it.status='Completed';let app=applications.find(a=>a.id===it?.applicationId);if(app)app.status='Interview Completed'}persist();openModal('Interview practice report',`<div style="text-align:center"><div class="score">${score}/100</div><span class="tag ${score>=60?'green':'red'}">${score>=60?'PASSED':'FAILED'}</span><p class="muted">Demo score based on answer completeness, not a validated AI assessment.</p></div><h3>Feedback</h3><p>${score>=60?'You provided responses with a reasonable level of detail. Continue strengthening your technical examples.':'Try giving more detailed answers with examples, steps and explanations. Review the core concepts for your role.'}</p><h3>Your answers</h3>${interviewAnswers.map((a,i)=>`<p><b>Q${i+1}.</b> ${esc(a)}</p>`).join('')}<button class="primary" onclick="closeModal();active='results';dashboard()">View results</button>`)}
+function resultsView(){let list=read('hw_results').filter(r=>r.userId===current.id);$('#view').innerHTML=head('Interview results','Your completed AI interview practice assessments.')+`<div class="grid">${list.map(r=>`<div class="card"><span class="tag ${r.passed?'green':'red'}">${r.passed?'PASSED':'FAILED'}</span><h3>${esc(r.role)}</h3><div class="score">${r.score}<small style="font-size:16px;color:var(--muted)"> / 100</small></div><p class="muted">${esc(r.date)} · Demo assessment</p></div>`).join('')||'<div class="card empty">No interview results yet. Start a practice interview to see your report.</div>'}</div>`}
+function notificationsView(){let list=notifications.filter(n=>current.role==='company'?n.userId===current.id:n.userId===current.id);$('#view').innerHTML=head('Notifications','Updates about applications and interviews.')+`<div class="card">${list.map(n=>`<div style="padding:12px 0;border-bottom:1px solid var(--line)"><b>${esc(n.message)}</b><div class="muted">${esc(n.date)}</div></div>`).join('')||'<div class="empty">You are all caught up.</div>'}</div>`}
+function openModal(title,body){$('#modalTitle').textContent=title;$('#modalBody').innerHTML=body;$('#modal').classList.remove('hidden')}
+function closeModal(){if(youtubeTimer)clearInterval(youtubeTimer);youtubeTimer=null;if(youtubePlayer){youtubePlayer.destroy();youtubePlayer=null}window.courseVideoSeek=null;$('#modal').classList.add('hidden')}
+render();
+</script>
+<script>
+(() => {
+  let adaptiveRoadmaps = read('hw_adaptive_roadmaps');
+  let adaptiveRetestAttempts = read('hw_adaptive_retest_attempts');
+  let activeRoadmapTest = null;
+  if (!Array.isArray(adaptiveRoadmaps)) adaptiveRoadmaps = [];
+  if (!Array.isArray(adaptiveRetestAttempts)) adaptiveRetestAttempts = [];
+
+  const basePersist = window.persist;
+  window.persist = function () {
+    basePersist();
+    save('hw_adaptive_roadmaps', adaptiveRoadmaps);
+    save('hw_adaptive_retest_attempts', adaptiveRetestAttempts);
+  };
+
+  function topicNames(question) {
+    let value = question.topic || question.assignedTopic || question.skill || question.skills || question.tags || '';
+    return [...new Set((Array.isArray(value) ? value : String(value).split(/[,;|]/))
+      .map(topic => String(topic || '').trim())
+      .filter(Boolean))];
+  }
+
+  function topicKey(value) {
+    return recommendationText(value).replace(/\s+/g, ' ');
+  }
+
+  function questionTopicKeys(question) {
+    return topicNames(question).map(topicKey).filter(Boolean);
+  }
+
+  function responsesFor(questions, answers) {
+    return questions.map((question, index) => {
+      let selectedIndex = Number(answers[index]);
+      let correctIndex = Number(question.correctIndex);
+      return {
+        questionId: question.id,
+        question: question.question,
+        topics: topicNames(question),
+        selectedIndex,
+        correctIndex,
+        selectedAnswer: question.options[selectedIndex] || '',
+        correctAnswer: question.options[correctIndex] || '',
+        correct: selectedIndex === correctIndex
+      };
+    });
+  }
+
+  function topicPerformance(responses) {
+    let summary = new Map();
+    responses.forEach(response => {
+      response.topics.forEach(topic => {
+        let key = topicKey(topic);
+        if (!key) return;
+        if (!summary.has(key)) summary.set(key, { topic, correct: 0, total: 0, missed: [] });
+        let item = summary.get(key);
+        item.total++;
+        if (response.correct) item.correct++;
+        else item.missed.push(response.question);
+      });
+    });
+    return [...summary.values()].map(item => ({
+      ...item,
+      score: Math.round(item.correct / item.total * 100)
+    }));
+  }
+
+  function lessonMatchesTopic(course, lesson, topic) {
+    let corpus = [
+      lesson.topic, lesson.skills, lesson.title,
+      course.skillsCovered, course.title, course.description, course.category
+    ].join(' ');
+    return textHasSkill(corpus, topic);
+  }
+
+  function lessonEstimateMinutes(lesson) {
+    let estimated = Number(lesson.estimatedMinutes);
+    if (estimated > 0) return estimated;
+    let watched = videoProgress.find(record =>
+      record.userId === current.id && record.lessonId === lesson.id && record.duration > 0
+    );
+    return watched ? watched.duration / 60 : Number.POSITIVE_INFINITY;
+  }
+
+  function lessonWasCompleted(userId, courseId, lessonId) {
+    let enrollment = enrollments.find(item => item.userId === userId && item.courseId === courseId);
+    if (!enrollment) return false;
+    let lesson = getCourseLessons(courseId).find(item => item.id === lessonId);
+    return Boolean(lesson && lessonCompleted(enrollment.id, lesson));
+  }
+
+  function chooseRoadmapLesson(plan, avoidIds = []) {
+    let candidates = [];
+    courses.forEach(course => {
+      getCourseLessons(course.id).forEach(lesson => {
+        if (lessonMatchesTopic(course, lesson, plan.topic)) {
+          candidates.push({ course, lesson });
+        }
+      });
+    });
+    if (!candidates.length) return null;
+    let unused = candidates.filter(item => !avoidIds.includes(item.lesson.id));
+    let available = unused.length ? unused : candidates;
+    available.sort((a, b) => {
+      let aMinutes = lessonEstimateMinutes(a.lesson);
+      let bMinutes = lessonEstimateMinutes(b.lesson);
+      if (aMinutes !== bMinutes) return aMinutes < bMinutes ? -1 : 1;
+      let sourceCourse = Number(b.course.id === plan.courseId) - Number(a.course.id === plan.courseId);
+      if (sourceCourse) return sourceCourse;
+      let aDone = lessonWasCompleted(current.id, a.course.id, a.lesson.id);
+      let bDone = lessonWasCompleted(current.id, b.course.id, b.lesson.id);
+      return Number(aDone) - Number(bDone);
+    });
+    let selected = available[0];
+    if (!plan.lessonHistory) plan.lessonHistory = [];
+    plan.lessonHistory.push({
+      courseId: selected.course.id,
+      lessonId: selected.lesson.id,
+      selectedAt: new Date().toISOString(),
+      revision: plan.cycles.length + 1
+    });
+    return selected;
+  }
+
+  function practicePrompt(topic, missed, revision) {
+    let prompts = [
+      `Explain the key idea behind "${topic}" and work through a small example.`,
+      `Solve a new example about "${topic}" step by step, then explain why your approach works.`,
+      `Write a short checklist for solving problems about "${topic}" and apply it to an example.`
+    ];
+    let missedQuestion = missed[revision % Math.max(missed.length, 1)];
+    return prompts[(revision - 1) % prompts.length] +
+      (missedQuestion ? ` Use this missed question as a guide: ${missedQuestion}` : '');
+  }
+
+  function startRoadmapCycle(plan, missed = []) {
+    let revision = (plan.cycles || []).length + 1;
+    let previousLessonIds = (plan.lessonHistory || []).map(item => item.lessonId);
+    let lesson = chooseRoadmapLesson(plan, previousLessonIds);
+    let cycle = {
+      revision,
+      lessonCourseId: lesson?.course.id || '',
+      lessonId: lesson?.lesson.id || '',
+      practicePrompt: practicePrompt(plan.topic, missed, revision),
+      practiceAnswer: '',
+      practiceSubmittedAt: '',
+      createdAt: new Date().toISOString()
+    };
+    if (!Array.isArray(plan.cycles)) plan.cycles = [];
+    plan.cycles.push(cycle);
+    return cycle;
+  }
+
+  function currentCycle(plan) {
+    return plan.cycles?.[plan.cycles.length - 1] || null;
+  }
+
+  function updateRoadmapFromCourseTest(attempt) {
+    let results = topicPerformance(attempt.responses || []);
+    let passingScore = Number(courses.find(course => course.id === attempt.courseId)?.passingScore) || 70;
+    let weakTopics = results.filter(result => result.score < passingScore);
+    weakTopics.forEach(result => {
+      let key = topicKey(result.topic);
+      let plan = adaptiveRoadmaps.find(item =>
+        item.userId === attempt.userId && item.courseId === attempt.courseId && item.topicKey === key
+      );
+      if (!plan) {
+        plan = {
+          id: id(),
+          userId: attempt.userId,
+          courseId: attempt.courseId,
+          courseTitle: courses.find(course => course.id === attempt.courseId)?.title || '',
+          topic: result.topic,
+          topicKey: key,
+          baselineScore: result.score,
+          passingScore,
+          status: 'active',
+          createdAt: new Date().toISOString(),
+          sourceAttemptIds: [],
+          usedQuestionIds: [],
+          lessonHistory: [],
+          cycles: [],
+          retestAttemptIds: []
+        };
+        adaptiveRoadmaps.unshift(plan);
+        startRoadmapCycle(plan, result.missed);
+      } else if (plan.status === 'improved') {
+        plan.status = 'active';
+        plan.reopenedAt = attempt.submittedAt;
+        plan.passingScore = passingScore;
+        startRoadmapCycle(plan, result.missed);
+      }
+      if (!plan.sourceAttemptIds.includes(attempt.id)) plan.sourceAttemptIds.push(attempt.id);
+      plan.latestCourseTestScore = result.score;
+      plan.latestCourseTestAt = attempt.submittedAt;
+      result.missed.forEach(question => {
+        if (!plan.missedQuestions) plan.missedQuestions = [];
+        if (!plan.missedQuestions.includes(question)) plan.missedQuestions.push(question);
+      });
+      (attempt.responses || []).filter(response =>
+        response.questionId && response.topics.some(topic => topicKey(topic) === key)
+      ).forEach(response => {
+        if (!plan.usedQuestionIds.includes(response.questionId)) plan.usedQuestionIds.push(response.questionId);
+      });
+    });
+    persist();
+    return { results, weakTopics, hasTaggedQuestions: results.length > 0, passingScore };
+  }
+
+  function renderTopicSummary(report) {
+    let body = report.results.map(result => `
+      <article class="card" style="margin:8px 0">
+        <div class="row"><b>${esc(result.topic)}</b><span class="tag ${result.score < report.passingScore ? 'red' : 'green'}">${result.score}%</span></div>
+        <p class="muted">${result.correct} of ${result.total} correct${result.missed.length ? ` · ${result.missed.length} incorrect` : ''}</p>
+        ${result.missed.length ? `<ul>${result.missed.map(question => `<li>${esc(question)}</li>`).join('')}</ul>` : ''}
+        ${result.score < report.passingScore ? '<p class="muted">Added to your adaptive roadmap because this topic is below the course pass mark.</p>' : ''}
+      </article>`).join('');
+    if (!report.hasTaggedQuestions) {
+      body = '<p class="muted">No topic tags or assigned question topics were available. No weak topic was guessed from the overall score. Ask the Course Provider to tag the questions to enable a roadmap.</p>';
+    } else if (!report.weakTopics.length) {
+      body += '<p class="muted">No weak topic was identified from the tagged questions.</p>';
+    }
+    return `<h3>Topic-wise performance</h3>${body}`;
+  }
+
+  function allCourseQuestions(courseId) {
+    return courseQuestions.filter(question => question.courseId === courseId);
+  }
+
+  function courseTestQuestions(courseId) {
+    return allCourseQuestions(courseId).filter(question => !question.adaptiveRetestOnly);
+  }
+
+  function showCourseTestQuestion(index) {
+    let test = activeCourseTest;
+    if (!test) return;
+    let questions = courseTestQuestions(test.courseId);
+    if (index >= questions.length) return window.submitCourseTest();
+    let question = questions[index];
+    openModal(`Course test · ${index + 1} of ${questions.length}`,
+      `<p class="question">${esc(question.question)}</p>
+       <form onsubmit="answerCourseQuestion(event,${index})">
+         ${question.options.map((option, optionIndex) => `<label class="card" style="display:block;margin:8px 0;cursor:pointer"><input type="radio" name="answer" value="${optionIndex}" required style="width:auto;margin-right:8px">${esc(option)}</label>`).join('')}
+         <div class="form-actions"><button class="primary">${index === questions.length - 1 ? 'Submit test' : 'Next question'}</button></div>
+       </form><p class="muted">Your answers are graded when you submit the test.</p>`);
+  }
+
+  window.startCourseTest = function (enrollmentId) {
+    let enrollment = findEnrollment(enrollmentId);
+    if (!enrollment) return alert('Enrollment not found.');
+    if (!courseCompletion(enrollmentId).complete) return alert('Complete every required lesson before taking the test.');
+    let questions = courseTestQuestions(enrollment.courseId);
+    if (!questions.length) return alert('The Course Provider has not added standard test questions yet.');
+    activeCourseTest = { enrollmentId, courseId: enrollment.courseId, answers: {} };
+    showCourseTestQuestion(0);
+  };
+
+  window.renderCourseTestQuestion = showCourseTestQuestion;
+
+  window.answerCourseQuestion = function (event, index) {
+    event.preventDefault();
+    if (!activeCourseTest) return;
+    let value = new FormData(event.target).get('answer');
+    if (value === null) return alert('Choose an answer before continuing.');
+    activeCourseTest.answers[index] = Number(value);
+    showCourseTestQuestion(index + 1);
+  };
+
+  window.submitCourseTest = function () {
+    let test = activeCourseTest;
+    if (!test) return;
+    let enrollment = findEnrollment(test.enrollmentId);
+    let questions = courseTestQuestions(test.courseId);
+    if (!enrollment) return alert('Enrollment not found.');
+    if (!courseCompletion(test.enrollmentId).complete) {
+      activeCourseTest = null;
+      return alert('Complete every required lesson before taking the test.');
+    }
+    if (!questions.length || questions.some((question, index) => !Number.isInteger(test.answers[index]))) {
+      activeCourseTest = null;
+      return alert('The test could not be submitted because one or more answers are missing.');
+    }
+    let responses = responsesFor(questions, test.answers);
+    let correct = responses.filter(response => response.correct).length;
+    let score = Math.round(correct / questions.length * 100);
+    let course = courses.find(item => item.id === test.courseId);
+    let passingScore = Number(course?.passingScore) || 70;
+    let passed = score >= passingScore;
+    let attempt = {
+      id: id(), enrollmentId: enrollment.id, courseId: course.id, userId: current.id,
+      score, passed, correct, total: questions.length,
+      responses, submittedAt: new Date().toISOString()
+    };
+    testAttempts.unshift(attempt);
+    let report = updateRoadmapFromCourseTest(attempt);
+    activeCourseTest = null;
+    if (passed) issueCourseCertificate(enrollment, course, attempt);
+    persist();
+    openModal('Course test result', `
+      <div style="text-align:center"><div class="score">${score}%</div>
+        <span class="tag ${passed ? 'green' : 'red'}">${passed ? 'Course Successfully Completed' : 'Failed – Retake Test'}</span>
+        <p class="muted">${correct} of ${questions.length} correct · Passing score ${passingScore}%</p>
+      </div>
+      ${renderTopicSummary(report)}
+      ${passed
+        ? `<button class="primary" onclick="closeModal();active='certificates';dashboard()">View certificate</button>`
+        : `<button class="primary" onclick="closeModal();active='overview';dashboard()">View Adaptive Learning Roadmap</button>
+           <button class="secondary" onclick="startCourseTest('${enrollment.id}')">Retake course test</button>`}`);
+  };
+
+  const baseRenderCourseTestBuilder = window.renderCourseTestBuilder;
+  window.renderCourseTestBuilder = function (courseId) {
+    baseRenderCourseTestBuilder(courseId);
+    let forms = Array.from($('#modalBody').querySelectorAll('form'));
+    if (forms[0]) forms[0].insertAdjacentHTML('afterbegin',
+      '<div class="field"><label>Topic or skill this lesson covers (optional)</label><input name="topic" maxlength="100" placeholder="e.g. Python loops"></div>' +
+      '<div class="field"><label>Estimated lesson length in minutes (optional)</label><input name="estimatedMinutes" type="number" min="1" max="600" placeholder="e.g. 8"></div>');
+    if (forms[1]) forms[1].insertAdjacentHTML('afterbegin',
+      '<div class="field"><label>Topic or skill this question assesses</label><input name="topic" required maxlength="100" placeholder="e.g. Python loops"></div>' +
+      '<label class="muted" style="display:block;margin:8px 0"><input type="checkbox" name="adaptiveRetestOnly" style="width:auto"> Reserve this question for adaptive retests</label>');
+    let questionCards = Array.from($('#modalBody').querySelectorAll('.card'));
+    courseQuestions.filter(question => question.courseId === courseId).forEach(question => {
+      let card = questionCards.find(item => item.textContent.includes(question.question));
+      if (card && !card.dataset.roadmapMeta) {
+        card.dataset.roadmapMeta = 'true';
+        card.insertAdjacentHTML('beforeend',
+          `<p class="muted">${esc(topicNames(question).join(', ') || 'No topic assigned')} · ${question.adaptiveRetestOnly ? 'Adaptive retest only' : 'Course test'}</p>`);
+      }
+    });
+  };
+
+  window.addCourseLesson = function (event, courseId) {
+    event.preventDefault();
+    if (!courses.some(course => course.id === courseId && course.providerId === current.id)) {
+      return alert('Course not found in your listings.');
+    }
+    let data = Object.fromEntries(new FormData(event.target));
+    if (!isWebUrl(data.videoLink)) return alert('Lesson video must use an http:// or https:// link.');
+    courseLessons.push({
+      id: id(), courseId, title: data.title, videoLink: data.videoLink,
+      topic: data.topic.trim(), estimatedMinutes: Number(data.estimatedMinutes) || 0,
+      requiredPortion: 90
+    });
+    persist();
+    renderCourseTestBuilder(courseId);
+  };
+
+  window.addCourseQuestion = function (event, courseId) {
+    event.preventDefault();
+    if (!courses.some(course => course.id === courseId && course.providerId === current.id)) {
+      return alert('Course not found in your listings.');
+    }
+    let data = Object.fromEntries(new FormData(event.target));
+    if (!data.topic?.trim()) return alert('Assign a topic to this question.');
+    courseQuestions.push({
+      id: id(), courseId, question: data.question, topic: data.topic.trim(),
+      adaptiveRetestOnly: data.adaptiveRetestOnly === 'on',
+      options: [0, 1, 2, 3].map(index => data[`option${index}`]),
+      correctIndex: Number(data.correctIndex)
+    });
+    persist();
+    renderCourseTestBuilder(courseId);
+  };
+
+  function matchingRetestQuestions(plan) {
+    let available = courseQuestions.filter(question =>
+      question.courseId === plan.courseId &&
+      questionTopicKeys(question).includes(plan.topicKey) &&
+      !plan.usedQuestionIds.includes(question.id)
+    );
+    return available.slice(0, Math.min(3, Math.ceil(available.length / 2)));
+  }
+
+  function roadmapLessonState(plan, cycle) {
+    let course = courses.find(item => item.id === cycle?.lessonCourseId);
+    let lesson = course && getCourseLessons(course.id).find(item => item.id === cycle.lessonId);
+    let enrollment = enrollments.find(item => item.userId === current.id && item.courseId === cycle?.lessonCourseId);
+    return { course, lesson, enrollment, completed: Boolean(lesson && enrollment && lessonCompleted(enrollment.id, lesson)) };
+  }
+
+  function roadmapProgress(plans) {
+    if (!plans.length) return 0;
+    let completed = 0;
+    plans.forEach(plan => {
+      if (plan.status === 'improved') {
+        completed += 3;
+        return;
+      }
+      let cycle = currentCycle(plan);
+      let state = roadmapLessonState(plan, cycle);
+      if (state.completed) completed++;
+      if (cycle?.practiceSubmittedAt) completed++;
+      if (cycle?.latestRetestPassed) completed++;
+    });
+    return Math.round(completed / (plans.length * 3) * 100);
+  }
+
+  function refreshRoadmapView() {
+    if (active === 'overview') window.jobseekerOverview();
+    else dashboard();
+  }
+
+  window.startRoadmapLesson = function (roadmapId) {
+    let plan = adaptiveRoadmaps.find(item => item.id === roadmapId && item.userId === current.id);
+    let cycle = currentCycle(plan || {});
+    if (!plan || !cycle?.lessonId) return alert('No matching topic lesson is available yet. Ask the Course Provider to tag a lesson for this topic.');
+    let lessonCourse = courses.find(course => course.id === cycle.lessonCourseId);
+    let lesson = lessonCourse && getCourseLessons(lessonCourse.id).find(item => item.id === cycle.lessonId);
+    if (!lesson || !lessonCourse) return alert('The recommended lesson is no longer available.');
+    let enrollment = enrollments.find(item => item.userId === current.id && item.courseId === lessonCourse.id);
+    if (!enrollment) {
+      enrollment = {
+        id: id(), userId: current.id, courseId: lessonCourse.id,
+        courseTitle: lessonCourse.title, completedLessons: [],
+        enrolledAt: new Date().toISOString(), lastAccessed: null
+      };
+      enrollments.unshift(enrollment);
+      persist();
+    }
+    openCourseLesson(enrollment.id, lesson.id);
+  };
+
+  window.submitRoadmapPractice = function (event, roadmapId) {
+    event.preventDefault();
+    let plan = adaptiveRoadmaps.find(item => item.id === roadmapId && item.userId === current.id);
+    let cycle = currentCycle(plan || {});
+    let state = roadmapLessonState(plan || {}, cycle);
+    let answer = String(new FormData(event.target).get('practiceAnswer') || '').trim();
+    if (!plan || !cycle || !state.completed) return alert('Watch the recommended lesson to its required completion point before submitting practice.');
+    if (!answer) return alert('Submit your practice answer or work before marking this activity complete.');
+    cycle.practiceAnswer = answer;
+    cycle.practiceSubmittedAt = new Date().toISOString();
+    persist();
+    refreshRoadmapView();
+  };
+
+  window.startRoadmapRetest = function (roadmapId) {
+    let plan = adaptiveRoadmaps.find(item => item.id === roadmapId && item.userId === current.id && item.status === 'active');
+    let cycle = currentCycle(plan || {});
+    if (!plan || !cycle) return alert('This roadmap item is no longer active.');
+    let state = roadmapLessonState(plan, cycle);
+    if (!state.completed || !cycle.practiceSubmittedAt) {
+      return alert('Complete the recommended lesson and submit your practice work before the retest.');
+    }
+    let questions = matchingRetestQuestions(plan);
+    if (!questions.length) {
+      return alert('No new questions are available for this topic. Ask the Course Provider to add a different question tagged "' + plan.topic + '".');
+    }
+    activeRoadmapTest = { roadmapId, questionIds: questions.map(question => question.id), answers: {} };
+    showRoadmapQuestion(0);
+  };
+
+  function showRoadmapQuestion(index) {
+    if (!activeRoadmapTest) return;
+    let questions = activeRoadmapTest.questionIds
+      .map(questionId => courseQuestions.find(question => question.id === questionId))
+      .filter(Boolean);
+    if (index >= questions.length) return submitRoadmapRetest();
+    let question = questions[index];
+    openModal(`Adaptive retest · ${index + 1} of ${questions.length} · ${esc(topicNames(question)[0] || '')}`,
+      `<p class="question">${esc(question.question)}</p>
+       <form onsubmit="answerRoadmapQuestion(event,${index})">
+         ${question.options.map((option, optionIndex) => `<label class="card" style="display:block;margin:8px 0;cursor:pointer"><input type="radio" name="answer" value="${optionIndex}" required style="width:auto;margin-right:8px">${esc(option)}</label>`).join('')}
+         <div class="form-actions"><button class="primary">${index === questions.length - 1 ? 'Submit retest' : 'Next question'}</button></div>
+       </form><p class="muted">This retest uses new questions tagged to the roadmap topic.</p>`);
+  }
+
+  window.answerRoadmapQuestion = function (event, index) {
+    event.preventDefault();
+    if (!activeRoadmapTest) return;
+    let value = new FormData(event.target).get('answer');
+    if (value === null) return alert('Choose an answer before continuing.');
+    activeRoadmapTest.answers[index] = Number(value);
+    showRoadmapQuestion(index + 1);
+  };
+
+  function addAssessmentValidatedSkill(plan, score) {
+    if (!current.profile) current.profile = {};
+    let skills = recommendationSkills(current.profile.skills || '');
+    if (!skills.some(skill => textHasSkill(skill, plan.topic) || textHasSkill(plan.topic, skill))) {
+      skills.push(plan.topic);
+      current.profile.skills = skills.join(', ');
+    }
+    if (!Array.isArray(current.profile.assessmentValidatedSkills)) current.profile.assessmentValidatedSkills = [];
+    current.profile.assessmentValidatedSkills = current.profile.assessmentValidatedSkills.filter(skill =>
+      topicKey(skill.topic) !== plan.topicKey
+    );
+    current.profile.assessmentValidatedSkills.push({
+      topic: plan.topic, score, courseId: plan.courseId,
+      assessedAt: new Date().toISOString(), source: 'adaptive-roadmap'
+    });
+    users = users.map(user => user.id === current.id ? current : user);
+  }
+
+  function submitRoadmapRetest() {
+    let test = activeRoadmapTest;
+    if (!test) return;
+    let plan = adaptiveRoadmaps.find(item => item.id === test.roadmapId && item.userId === current.id);
+    let questions = test.questionIds.map(questionId => courseQuestions.find(question => question.id === questionId)).filter(Boolean);
+    if (!plan || questions.length !== test.questionIds.length ||
+        questions.some((question, index) => !Number.isInteger(test.answers[index]))) {
+      activeRoadmapTest = null;
+      return alert('The retest could not be submitted because a question or answer is missing.');
+    }
+    let responses = responsesFor(questions, test.answers);
+    let correct = responses.filter(response => response.correct).length;
+    let score = Math.round(correct / questions.length * 100);
+    let passingScore = Number(plan.passingScore) || 70;
+    let previous = adaptiveRetestAttempts.find(attempt => attempt.roadmapId === plan.id);
+    let previousScore = previous ? previous.score : plan.baselineScore;
+    let passed = score >= passingScore;
+    let improved = passed && score > previousScore;
+    let attempt = {
+      id: id(), roadmapId: plan.id, userId: current.id, courseId: plan.courseId,
+      topic: plan.topic, score, passed, improved, correct, total: questions.length,
+      questionIds: questions.map(question => question.id), responses,
+      submittedAt: new Date().toISOString()
+    };
+    adaptiveRetestAttempts.unshift(attempt);
+    plan.retestAttemptIds.push(attempt.id);
+    attempt.questionIds.forEach(questionId => {
+      if (!plan.usedQuestionIds.includes(questionId)) plan.usedQuestionIds.push(questionId);
+    });
+    let cycle = currentCycle(plan);
+    if (cycle) cycle.latestRetestPassed = improved;
+    activeRoadmapTest = null;
+    if (improved) {
+      plan.status = 'improved';
+      plan.improvedAt = attempt.submittedAt;
+      addAssessmentValidatedSkill(plan, score);
+    } else {
+      if (cycle) cycle.status = passed ? 'passed-without-improvement' : 'needs-more-practice';
+      plan.status = 'active';
+      startRoadmapCycle(plan, responses.filter(response => !response.correct).map(response => response.question));
+    }
+    persist();
+    let message = improved
+      ? `<span class="tag green">Topic improved</span><p>Your score rose from ${previousScore}% to ${score}% and met the ${passingScore}% pass mark. The topic was added to your assessment-validated skill profile.</p>`
+      : `<span class="tag red">${passed ? 'Pass mark met, but not improved' : 'More practice recommended'}</span><p>Previous topic score: ${previousScore}% · Retest score: ${score}% · Pass mark: ${passingScore}%. Your roadmap has adapted with another practice cycle.</p>`;
+    openModal('Adaptive retest result', `<div style="text-align:center"><div class="score">${score}%</div>${message}<p class="muted">${correct} of ${questions.length} correct for ${esc(plan.topic)}.</p></div><button class="primary" onclick="closeModal();active='overview';dashboard()">View roadmap</button>`);
+  }
+
+  function renderRoadmap() {
+    let plans = adaptiveRoadmaps.filter(plan => plan.userId === current.id);
+    let activePlans = plans.filter(plan => plan.status === 'active');
+    let improvedPlans = plans.filter(plan => plan.status === 'improved');
+    let progress = roadmapProgress(plans);
+    let validatedSkills = current.profile?.assessmentValidatedSkills || [];
+    let cards = plans.map(plan => {
+      let cycle = currentCycle(plan);
+      let state = roadmapLessonState(plan, cycle);
+      let latest = adaptiveRetestAttempts.find(attempt => attempt.roadmapId === plan.id);
+      let activityProgress = plan.status === 'improved' ? 100 :
+        (state.completed ? 1 : 0) + (cycle?.practiceSubmittedAt ? 1 : 0) + (cycle?.latestRetestPassed ? 1 : 0);
+      let retestQuestions = matchingRetestQuestions(plan);
+      let lessonLabel = state.completed ? 'Completed by watching the required video portion' : 'Not completed';
+      return `<article class="card">
+        <div class="row"><div><span class="tag ${plan.status === 'improved' ? 'green' : 'red'}">${plan.status === 'improved' ? 'Improved' : 'Needs practice'}</span><h3>${esc(plan.topic)}</h3></div><b>${plan.status === 'improved' ? 100 : Math.round(activityProgress / 3 * 100)}%</b></div>
+        <p>${esc(plan.topic)} needs improvement: ${plan.latestCourseTestScore ?? plan.baselineScore}% topic score; ${plan.passingScore}% is required. The recommendation is based on incorrect tagged answers, not the overall test score.</p>
+        <div class="progress"><span style="width:${plan.status === 'improved' ? 100 : Math.round(activityProgress / 3 * 100)}%"></span></div>
+        <h4>1. Recommended lesson</h4>
+        ${cycle?.lessonId ? `<p>${esc(state.lesson?.title || 'Recommended lesson')} · ${esc(courses.find(course => course.id === cycle.lessonCourseId)?.title || '')}${state.lesson?.estimatedMinutes ? `<br>${Number(state.lesson.estimatedMinutes)} min` : ''}<br><span class="muted">${lessonLabel}</span></p><button class="secondary small" onclick="startRoadmapLesson('${plan.id}')">${state.completed ? 'Review lesson' : 'Start Learning'}</button>` : '<p class="muted">No lesson is explicitly tagged for this topic yet. Ask a Course Provider to tag a matching lesson.</p>'}
+        <h4>2. Practice task</h4>
+        <p>${esc(cycle?.practicePrompt || 'Practice the topic, then submit your work.')}</p>
+        ${cycle?.practiceSubmittedAt
+          ? `<span class="tag green">Practice submitted</span><p class="muted">${esc(cycle.practiceAnswer)}</p>`
+          : `<form onsubmit="submitRoadmapPractice(event,'${plan.id}')"><div class="field"><label>Your answer or work</label><textarea name="practiceAnswer" required maxlength="3000" placeholder="Write your solution, explanation, or work here."></textarea></div><button class="secondary small" ${!state.completed ? 'disabled' : ''}>Submit practice work</button></form>
+             ${!state.completed ? '<p class="muted">Watch the recommended lesson to its required portion before submitting this task.</p>' : ''}`}
+        <h4>3. Topic retest</h4>
+        <p>${plan.status === 'improved' ? `Improved on ${esc(new Date(plan.improvedAt).toLocaleDateString())}.` : latest ? `Previous adaptive retest: ${latest.score}% · ${latest.passed ? latest.improved ? 'Improved' : 'Pass mark met; score did not improve' : 'More practice needed'}.` : 'Not attempted yet.'} ${plan.status === 'active' && plan.reopenedAt ? `A later course test again identified this topic as weak (${plan.latestCourseTestScore}%).` : ''}</p>
+        ${plan.status === 'active' ? `<button class="primary small" onclick="startRoadmapRetest('${plan.id}')" ${!state.completed || !cycle?.practiceSubmittedAt || !retestQuestions.length ? 'disabled' : ''}>${latest ? 'Take another retest' : 'Take topic retest'}</button>
+          ${!retestQuestions.length ? `<p class="muted">Add a new question tagged "${esc(plan.topic)}" to this course. Previously used questions are not reused.</p>` : ''}` : ''}
+        ${plan.cycles?.length > 1 ? `<details style="margin-top:12px"><summary>Practice history (${plan.cycles.length} cycles, ${plan.retestAttemptIds.length} retest${plan.retestAttemptIds.length === 1 ? '' : 's'})</summary>${plan.cycles.map((item, index) => `<p class="muted">Cycle ${index + 1}: ${esc(item.createdAt ? new Date(item.createdAt).toLocaleDateString() : '')} · ${item.practiceSubmittedAt ? 'Practice submitted' : 'Practice pending'}</p>`).join('')}${adaptiveRetestAttempts.filter(attempt => attempt.roadmapId === plan.id).map(attempt => `<p class="muted">Retest: ${attempt.score}% · ${attempt.passed ? 'passed' : 'failed'} · ${esc(new Date(attempt.submittedAt).toLocaleDateString())}</p>`).join('')}</details>` : ''}
+      </article>`;
+    }).join('');
+    return `<section class="card" id="adaptiveLearningRoadmap" style="margin-top:18px">
+      <div class="pagehead"><div><h2>Adaptive Learning Roadmap</h2><p class="muted">Rule-based demo: recommendations use your tagged test answers, scores, and watched lesson progress. No AI API is connected.</p></div></div>
+      <div class="notice">Job readiness focus: ${validatedSkills.length} topic${validatedSkills.length === 1 ? '' : 's'} validated by a passing, improved retest · ${activePlans.length} ${activePlans.length === 1 ? 'topic still needs' : 'topics still need'} practice · ${improvedPlans.length} topic${improvedPlans.length === 1 ? '' : 's'} improved.</div>
+      <p><b>Overall roadmap progress: ${progress}%</b></p><div class="progress"><span style="width:${progress}%"></span></div>
+      ${cards || '<div class="card empty">Submit a topic-tagged course test to identify learning topics and build your personalized roadmap.</div>'}
+    </section>`;
+  }
+
+  const baseJobseekerOverview = window.jobseekerOverview;
+  window.jobseekerOverview = function () {
+    baseJobseekerOverview();
+    $('#view').insertAdjacentHTML('beforeend', renderRoadmap());
+  };
+
+  const baseGetCourseRecommendations = window.getCourseRecommendations;
+  window.getCourseRecommendations = function () {
+    let data = baseGetCourseRecommendations();
+    let activePlans = adaptiveRoadmaps.filter(plan => plan.userId === current.id && plan.status === 'active');
+    if (!activePlans.length) return data;
+    let recommendations = [...data.recommendations];
+    courses.forEach(course => {
+      let topics = activePlans.filter(plan =>
+        plan.courseId === course.id ||
+        getCourseLessons(course.id).some(lesson => lessonMatchesTopic(course, lesson, plan.topic))
+      );
+      if (!topics.length) return;
+      let recommendation = recommendations.find(item => item.course.id === course.id);
+      if (!recommendation) {
+        let enrollment = enrollments.find(item => item.userId === current.id && item.courseId === course.id);
+        recommendation = {
+          course, enrollment, progress: enrollment ? courseProgress(enrollment) : 0,
+          coveredSkills: [], score: 0, reasons: []
+        };
+        recommendations.push(recommendation);
+      }
+      let topicNames = [...new Set(topics.map(plan => plan.topic))];
+      recommendation.score = Math.min(100, recommendation.score + 18 * topicNames.length);
+      recommendation.reasons.push(`Targets weak assessment topic${topicNames.length === 1 ? '' : 's'}: ${topicNames.join(', ')}.`);
+    });
+    data.recommendations = recommendations.sort((a, b) => b.score - a.score);
+    return data;
+  };
+
+  const baseProfileView = window.profileView;
+  window.profileView = function () {
+    baseProfileView();
+    if (current.role !== 'jobseeker') return;
+    let skills = current.profile?.assessmentValidatedSkills || [];
+    $('#view').insertAdjacentHTML('beforeend',
+      `<div class="card" style="margin-top:16px"><h3>Assessment-validated skills</h3><p class="muted">Topics are listed here only after an improved passing adaptive retest; opening a lesson or submitting practice does not validate a skill.</p>
+       ${skills.map(skill => `<p>${esc(skill.topic)} · ${Number(skill.score)}% · ${esc(new Date(skill.assessedAt).toLocaleDateString())}</p>`).join('') || '<p class="muted">No topics validated by adaptive retests yet.</p>'}</div>`);
+  };
+
+  if (current?.role === 'jobseeker' && active === 'overview') window.jobseekerOverview();
+})();
+</script>
+</body></html>
